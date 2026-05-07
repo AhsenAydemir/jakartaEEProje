@@ -1,0 +1,74 @@
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="template.xhtml">
+
+    <ui:define name="title">BahSet Admin - Dashboard</ui:define>
+
+    <ui:define name="extraStyles">
+        .stat-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:20px; }
+        .stat-card { background:rgba(255,107,0,0.06); border:1px solid rgba(255,107,0,0.2); border-radius:10px; padding:20px; text-align:center; transition:border-color 0.2s; }
+        .stat-card:hover { border-color:#ff6b00; }
+        .stat-num { font-size:2.5rem; font-weight:900; color:#ff6b00; line-height:1; }
+        .stat-label { font-size:0.72rem; color:#888; margin-top:6px; letter-spacing:0.5px; }
+        .two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+        .card-title { color:#ff6b00; font-size:0.82rem; font-weight:700; margin-bottom:14px; border-left:3px solid #ff6b00; padding-left:8px; }
+        .list-row { display:flex; align-items:center; justify-content:space-between; padding:9px 0; border-bottom:1px solid rgba(255,107,0,0.08); font-size:0.82rem; }
+        .list-row:last-child { border-bottom:none; }
+        .badge-aktif { background:rgba(45,206,92,0.15); color:#2dce5c; border-radius:4px; padding:2px 8px; font-size:0.65rem; font-weight:700; }
+        .badge-bitti { background:rgba(255,107,0,0.15); color:#ff6b00; border-radius:4px; padding:2px 8px; font-size:0.65rem; font-weight:700; }
+        .badge-kazandi { background:rgba(45,206,92,0.15); color:#2dce5c; border-radius:4px; padding:2px 8px; font-size:0.65rem; font-weight:700; }
+        .badge-bekliyor { background:rgba(240,192,64,0.15); color:#f0c040; border-radius:4px; padding:2px 8px; font-size:0.65rem; font-weight:700; }
+    </ui:define>
+
+    <ui:define name="mainContent">
+        <div class="page-title">📊 Dashboard</div>
+
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="stat-num">#{adminBean.toplamKullanici}</div>
+                <div class="stat-label">TOPLAM KULLANICI</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">#{adminBean.toplamMac}</div>
+                <div class="stat-label">TOPLAM MAÇ</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">#{adminBean.toplamKupon}</div>
+                <div class="stat-label">TOPLAM KUPON</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" style="color:#f0c040;">#{adminBean.aktifMacSayisi}</div>
+                <div class="stat-label">AKTİF MAÇ</div>
+            </div>
+        </div>
+
+        <div class="two-col">
+            <div class="card">
+                <div class="card-title">⚽ Son Eklenen Maçlar</div>
+                <h:dataTable value="#{adminBean.sonMaclar}" var="m">
+                    <h:column>
+                        <div class="list-row">
+                            <span>#{m.evSahibi} — #{m.deplasman}</span>
+                            <span class="#{m.durum == 'AKTIF' ? 'badge-aktif' : 'badge-bitti'}">#{m.durum}</span>
+                        </div>
+                    </h:column>
+                </h:dataTable>
+            </div>
+            <div class="card">
+                <div class="card-title">🎫 Son Kuponlar</div>
+                <h:dataTable value="#{adminBean.sonKuponlar}" var="k">
+                    <h:column>
+                        <div class="list-row">
+                            <span>#{k.kullanici.ad} — #{k.yatirimMiktari} TL</span>
+                            <span class="#{k.durum == 'KAZANDI' ? 'badge-kazandi' : 'badge-bekliyor'}">#{k.durum}</span>
+                        </div>
+                    </h:column>
+                </h:dataTable>
+            </div>
+        </div>
+    </ui:define>
+
+</ui:composition>

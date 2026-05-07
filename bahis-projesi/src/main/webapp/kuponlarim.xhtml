@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xml:lang="tr" lang="tr">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>BahSet - Kuponlarım</title>
+    <style type="text/css">
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+        body {
+            min-height:100vh;
+            background-image: url('resources/images/img.png');
+            background-size:cover;
+            background-position:center;
+            background-attachment:fixed;
+            display:flex;
+            flex-direction:column;
+        }
+        body::before {
+            content:'';
+            position:fixed;
+            inset:0;
+            background:rgba(8,4,0,0.78);
+            z-index:0;
+            pointer-events:none;
+        }
+        .topbar {
+            background:rgba(15,8,0,0.95);
+            padding:10px 24px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            border-bottom:2px solid #ff6b00;
+            position:relative;
+            z-index:10;
+        }
+        .logo { color:#ff6b00; font-size:1.3rem; font-weight:900; letter-spacing:2px; text-decoration:none; }
+        .logo span { color:#fff; }
+        .user-info { color:#aaa; font-size:0.8rem; }
+        .user-info span { color:#ff6b00; font-weight:700; }
+        .main {
+            flex:1;
+            padding:20px;
+            position:relative;
+            z-index:5;
+            max-width:900px;
+            margin:0 auto;
+            width:100%;
+        }
+        .page-title {
+            color:#ff6b00;
+            font-size:1rem;
+            font-weight:700;
+            margin-bottom:16px;
+            border-left:3px solid #ff6b00;
+            padding-left:10px;
+        }
+        .kupon-card {
+            background:rgba(12,6,0,0.88);
+            border:1px solid rgba(255,107,0,0.2);
+            border-radius:10px;
+            padding:14px 16px;
+            margin-bottom:10px;
+            backdrop-filter:blur(4px);
+            transition:border-color 0.2s;
+        }
+        .kupon-card:hover { border-color:rgba(255,107,0,0.5); }
+        .kupon-top {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            margin-bottom:10px;
+        }
+        .kupon-tarih { color:#888; font-size:0.72rem; }
+        .badge {
+            font-size:0.68rem;
+            font-weight:700;
+            padding:3px 10px;
+            border-radius:6px;
+        }
+        .badge-bekliyor { background:rgba(255,200,0,0.15); color:#ffd700; border:1px solid rgba(255,200,0,0.3); }
+        .badge-kazandi { background:rgba(45,206,92,0.15); color:#2dce5c; border:1px solid rgba(45,206,92,0.3); }
+        .badge-kaybetti { background:rgba(255,0,0,0.15); color:#f55; border:1px solid rgba(255,0,0,0.3); }
+        .kupon-detay {
+            display:grid;
+            grid-template-columns:1fr 1fr 1fr;
+            gap:10px;
+            margin-bottom:10px;
+        }
+        .detay-item { font-size:0.75rem; color:#aaa; }
+        .detay-item span { color:#ff6b00; font-weight:700; display:block; font-size:0.88rem; margin-top:2px; }
+        .detay-item span.yesil { color:#2dce5c; }
+        .detay-item span.kirmizi { color:#f55; }
+        .tahminler-title { color:#888; font-size:0.68rem; margin-bottom:6px; letter-spacing:0.5px; }
+        .tahmin-row {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:5px 8px;
+            background:rgba(255,107,0,0.05);
+            border-radius:6px;
+            margin-bottom:4px;
+            font-size:0.75rem;
+        }
+        .tahmin-mac { color:#ccc; }
+        .tahmin-sec { color:#ff6b00; font-weight:600; }
+        .tahmin-oran { color:#fff; font-weight:700; }
+        .bos-kupon {
+            text-align:center;
+            padding:50px;
+            color:#555;
+        }
+        .bos-kupon div:first-child { font-size:2rem; margin-bottom:10px; }
+        .btn-row { display:flex; gap:10px; margin-top:16px; }
+        .btn-kupon {
+            background:linear-gradient(135deg,#ff6b00,#c43a00);
+            border:none;
+            border-radius:8px;
+            color:#fff;
+            font-weight:700;
+            font-size:0.82rem;
+            padding:10px 20px;
+            cursor:pointer;
+            text-decoration:none;
+            display:inline-block;
+        }
+        .btn-ana {
+            background:transparent;
+            border:1px solid rgba(255,107,0,0.3);
+            border-radius:8px;
+            color:#888;
+            font-size:0.82rem;
+            padding:10px 20px;
+            cursor:pointer;
+            text-decoration:none;
+            display:inline-block;
+        }
+        .btn-ana:hover { border-color:#ff6b00; color:#ff6b00; }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <a class="logo" href="index.xhtml">BAH<span>SET</span></a>
+    <div class="user-info">
+        👤 <span>#{kullaniciBean.aktifKullanici.ad} #{kullaniciBean.aktifKullanici.soyad}</span>
+        &#160;|&#160;
+        💰 Bakiye: <span>#{kullaniciBean.aktifKullanici.bakiye} ₺</span>
+    </div>
+</div>
+
+<div class="main">
+    <div class="page-title">🎫 Kuponlarım</div>
+
+    <div style="color:white;">Kullanici: #{kullaniciBean.aktifKullanici.ad}</div>
+    <div style="color:white;">ID: #{kullaniciBean.aktifKullanici.id}</div>
+
+    <h:panelGroup rendered="#{empty kuponBean.kuponlarim}">
+        <div class="bos-kupon">
+            <div>🎯</div>
+            <div>Henüz hiç kupon oynamadınız.</div>
+            <div style="margin-top:10px;">
+                <a href="kupon.xhtml" class="btn-kupon">Kupon Oyna →</a>
+            </div>
+        </div>
+    </h:panelGroup>
+
+    <h:panelGroup rendered="#{not empty kuponBean.kuponlarim}">
+        <ui:repeat value="#{kuponBean.kuponlarim}" var="k">
+            <div class="kupon-card">
+                <div class="kupon-top">
+                    <span class="kupon-tarih">📅 #{k.tarih}</span>
+                    <span class="badge #{k.durum eq 'BEKLIYOR' ? 'badge-bekliyor' : k.durum eq 'KAZANDI' ? 'badge-kazandi' : 'badge-kaybetti'}">
+                        #{k.durum eq 'BEKLIYOR' ? '⏳ BEKLIYOR' : k.durum eq 'KAZANDI' ? '✅ KAZANDI' : '❌ KAYBETTİ'}
+                    </span>
+                </div>
+                <div class="kupon-detay">
+                    <div class="detay-item">
+                        Yatırım
+                        <span>#{k.yatirimMiktari} ₺</span>
+                    </div>
+                    <div class="detay-item">
+                        Toplam Oran
+                        <span>#{kuponBean.kuponToplamOran(k)}</span>
+                    </div>
+                    <div class="detay-item">
+                        Kazanç
+                        <span class="#{k.durum eq 'KAZANDI' ? 'yesil' : k.durum eq 'KAYBETTI' ? 'kirmizi' : ''}">
+                            #{k.durum eq 'BEKLIYOR' ? 'Bekleniyor' : k.kazanc}
+                        </span>
+                    </div>
+                </div>
+                <div class="tahminler-title">TAHMİNLER</div>
+                <ui:repeat value="#{k.tahminler}" var="t">
+                    <div class="tahmin-row">
+                        <span class="tahmin-mac">#{t.mac.evSahibi} - #{t.mac.deplasman}</span>
+                        <span class="tahmin-sec">
+                            #{t.tahmin eq 'EV' ? 'MS1' : t.tahmin eq 'BERABERE' ? 'X' : 'MS2'}
+                        </span>
+                        <span class="tahmin-oran">#{t.oran}</span>
+                    </div>
+                </ui:repeat>
+            </div>
+        </ui:repeat>
+    </h:panelGroup>
+
+    <div class="btn-row">
+        <a href="kupon.xhtml" class="btn-kupon">🎯 Yeni Kupon Oyna</a>
+        <a href="index.xhtml" class="btn-ana">← Ana Sayfaya Dön</a>
+    </div>
+</div>
+
+</body>
+</html>

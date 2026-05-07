@@ -1,0 +1,58 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="template.xhtml">
+
+    <ui:define name="title">BahSet Admin - Sonuçlandır</ui:define>
+
+    <ui:define name="extraStyles">
+        .match-row { background:rgba(255,107,0,0.04); border:1px solid rgba(255,107,0,0.15); border-radius:8px; padding:14px 16px; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+        .match-teams { font-size:0.92rem; font-weight:700; color:#eee; margin-bottom:4px; }
+        .match-time { font-size:0.7rem; color:#888; }
+        .match-odds { display:flex; gap:10px; font-size:0.72rem; margin-top:4px; }
+        .btn-ev { background:rgba(45,206,92,0.1); border:1px solid rgba(45,206,92,0.4); color:#2dce5c; border-radius:5px; padding:7px 16px; font-size:0.75rem; font-weight:700; cursor:pointer; transition:all 0.15s; }
+        .btn-ev:hover { background:#2dce5c; color:#051a0a; }
+        .btn-ber { background:rgba(240,192,64,0.1); border:1px solid rgba(240,192,64,0.4); color:#f0c040; border-radius:5px; padding:7px 16px; font-size:0.75rem; font-weight:700; cursor:pointer; transition:all 0.15s; }
+        .btn-ber:hover { background:#f0c040; color:#051a0a; }
+        .btn-dep { background:rgba(229,48,48,0.1); border:1px solid rgba(229,48,48,0.4); color:#e53030; border-radius:5px; padding:7px 16px; font-size:0.75rem; font-weight:700; cursor:pointer; transition:all 0.15s; }
+        .btn-dep:hover { background:#e53030; color:#fff; }
+    </ui:define>
+
+    <ui:define name="mainContent">
+        <div class="page-title">🏁 Aktif Maçları Sonuçlandır</div>
+        <div class="card">
+            <ui:repeat value="#{macBean.aktifMaclar}" var="m">
+                <div class="match-row">
+                    <div>
+                        <div class="match-teams">#{m.evSahibi} — #{m.deplasman}</div>
+                        <div class="match-time">#{m.tarih}</div>
+                        <div class="match-odds">
+                            <span style="color:#2dce5c;">MS1: #{m.evOran}</span>
+                            <span style="color:#aaa;">X: #{m.beraberOran}</span>
+                            <span style="color:#f55;">MS2: #{m.deplasmanOran}</span>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:6px;">
+                        <h:form>
+                            <h:commandButton value="EV KAZANDI"
+                                             action="#{macBean.sonuclanandir(m.id,'EV')}"
+                                             styleClass="btn-ev"/>
+                        </h:form>
+                        <h:form>
+                            <h:commandButton value="BERABERE"
+                                             action="#{macBean.sonuclanandir(m.id,'BERABERE')}"
+                                             styleClass="btn-ber"/>
+                        </h:form>
+                        <h:form>
+                            <h:commandButton value="DEPLASMAN KAZANDI"
+                                             action="#{macBean.sonuclanandir(m.id,'DEPLASMAN')}"
+                                             styleClass="btn-dep"/>
+                        </h:form>
+                    </div>
+                </div>
+            </ui:repeat>
+        </div>
+    </ui:define>
+
+</ui:composition>

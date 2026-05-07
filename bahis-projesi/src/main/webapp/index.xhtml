@@ -1,0 +1,1161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core"
+      xml:lang="tr" lang="tr">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BahSet - Spor Bahis Platformu</title>
+    <style type="text/css">
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            min-height: 100vh;
+            background-image: url('resources/images/img.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* OVERLAY - sahayı kararlt */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 5, 0, 0.72);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* tüm içerik overlay üstünde */
+        .bs-topbar, .bs-nav, .bs-ticker, .bs-body, .bs-banner { position: relative; z-index: 1; }
+
+        /* ── TOPBAR ── */
+        .bs-topbar {
+            background: rgba(15, 8, 0, 0.92);
+            padding: 8px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #ff6b00;
+        }
+        .bs-logo { color: #ff6b00; font-size: 1.3rem; font-weight: 900; letter-spacing: 2px; text-shadow: 0 0 12px rgba(255,107,0,0.5); }
+        .bs-logo span { color: #fff; }
+        .bs-logo small { font-size: 0.55rem; color: #aaa; display: block; letter-spacing: 1px; font-weight: 400; margin-top: -2px; }
+
+        .bs-topright { display: flex; align-items: center; gap: 10px; }
+        .bs-topright .user-info { color: #aaa; font-size: 0.75rem; }
+        .bs-topright .user-info span { color: #ff6b00; font-weight: 700; }
+        .btn-top {
+            border-radius: 6px;
+            padding: 5px 14px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: 600;
+            border: none;
+        }
+        .btn-giris { background: transparent; border: 1px solid #ff6b00 !important; color: #ff6b00; }
+        .btn-kayit { background: #ff6b00; color: #fff; }
+        .btn-bakiye { background: #1a8a3a; color: #fff; font-size: 0.7rem; }
+
+        /* ── NAV ── */
+        .bs-nav {
+            background: rgba(20, 10, 0, 0.95);
+            padding: 0 20px;
+            display: flex;
+            gap: 0;
+            border-bottom: 1px solid rgba(255,107,0,0.3);
+            overflow-x: auto;
+        }
+        .bs-nav a {
+            color: #bbb;
+            text-decoration: none;
+            font-size: 0.78rem;
+            padding: 11px 16px;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.2s;
+        }
+        .bs-nav a:hover, .bs-nav a.active { color: #ff6b00; border-bottom-color: #ff6b00; }
+        .bs-nav a .nav-badge {
+            background: #ff6b00;
+            color: #fff;
+            font-size: 0.55rem;
+            border-radius: 8px;
+            padding: 1px 5px;
+            font-weight: 700;
+        }
+        .bs-nav a .live-dot {
+            width: 6px; height: 6px;
+            background: #f00;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+            display: inline-block;
+        }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+        /* ── TICKER ── */
+        .bs-ticker {
+            background: rgba(255,107,0,0.15);
+            border-top: 1px solid rgba(255,107,0,0.3);
+            border-bottom: 1px solid rgba(255,107,0,0.3);
+            padding: 5px 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .ticker-inner {
+            display: inline-block;
+            animation: ticker 30s linear infinite;
+            font-size: 0.72rem;
+            color: #ffaa55;
+        }
+        @keyframes ticker { 0%{transform:translateX(100vw)} 100%{transform:translateX(-100%)} }
+
+        /* ── BANNER ── */
+        .bs-banner {
+            background: linear-gradient(135deg, rgba(255,107,0,0.2), rgba(255,60,0,0.1));
+            border-bottom: 1px solid rgba(255,107,0,0.2);
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            overflow-x: auto;
+        }
+        .banner-item {
+            background: rgba(255,107,0,0.12);
+            border: 1px solid rgba(255,107,0,0.3);
+            border-radius: 8px;
+            padding: 8px 14px;
+            text-align: center;
+            min-width: 130px;
+            flex-shrink: 0;
+        }
+        .banner-item .bi-title { font-size: 0.65rem; color: #aaa; letter-spacing: 0.5px; }
+        .banner-item .bi-val { font-size: 1rem; font-weight: 900; color: #ff6b00; }
+        .banner-item .bi-sub { font-size: 0.62rem; color: #888; margin-top: 1px; }
+        .banner-hot { border-color: #ff6b00 !important; background: rgba(255,107,0,0.2) !important; }
+
+        /* ── BODY GRID ── */
+        .bs-body {
+            display: grid;
+            grid-template-columns: 1fr 240px;
+            gap: 0;
+            min-height: 600px;
+        }
+        .bs-main { padding: 12px; }
+
+        /* ── SECTION TITLE ── */
+        .bs-section-title {
+            color: #ff6b00;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            margin-top: 10px;
+            letter-spacing: 0.5px;
+            border-left: 3px solid #ff6b00;
+            padding-left: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .bs-section-title span { color: #888; font-size: 0.68rem; font-weight: 400; }
+
+        /* ── TAB ROW ── */
+        .tab-row { display: flex; gap: 4px; margin-bottom: 10px; flex-wrap: wrap; }
+        .tab-btn {
+            background: rgba(255,107,0,0.08);
+            border: 1px solid rgba(255,107,0,0.25);
+            border-radius: 6px;
+            color: #aaa;
+            font-size: 0.7rem;
+            padding: 5px 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .tab-btn:hover { border-color: #ff6b00; color: #ff6b00; }
+        .tab-btn.active { background: #ff6b00; color: #fff; border-color: #ff6b00; font-weight: 700; }
+
+        /* ── MATCH CARD ── */
+        .match-card {
+            background: rgba(10, 5, 0, 0.75);
+            border: 1px solid rgba(255,107,0,0.2);
+            border-radius: 8px;
+            margin-bottom: 6px;
+            padding: 10px 12px;
+            backdrop-filter: blur(4px);
+            transition: border-color 0.2s;
+        }
+        .match-card:hover { border-color: rgba(255,107,0,0.5); }
+        .match-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .match-league {
+            font-size: 0.65rem;
+            color: #999;
+            background: rgba(255,107,0,0.12);
+            border: 1px solid rgba(255,107,0,0.2);
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+        .match-time { font-size: 0.68rem; color: #ff6b00; font-weight: 600; }
+        .match-extra { font-size: 0.65rem; color: #777; }
+        .match-teams {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .match-team { color: #eee; font-size: 0.85rem; font-weight: 600; flex: 1; }
+        .match-team.right { text-align: right; }
+        .match-vs {
+            color: #555;
+            font-size: 0.72rem;
+            padding: 0 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .match-odds { display: flex; gap: 5px; }
+        .odd-btn {
+            flex: 1;
+            background: rgba(255,107,0,0.08);
+            border: 1px solid rgba(255,107,0,0.2);
+            border-radius: 6px;
+            padding: 6px 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .odd-btn:hover, .odd-btn.sel { background: #ff6b00; border-color: #ff6b00; }
+        .odd-btn:hover .odd-val, .odd-btn.sel .odd-val { color: #fff; }
+        .odd-btn:hover .odd-label, .odd-btn.sel .odd-label { color: rgba(255,255,255,0.8); }
+        .odd-label { font-size: 0.6rem; color: #888; display: block; }
+        .odd-val { font-size: 0.85rem; font-weight: 700; color: #ff6b00; display: block; }
+        .match-more { font-size: 0.65rem; color: #666; text-align: right; margin-top: 5px; cursor: pointer; }
+        .match-more:hover { color: #ff6b00; }
+
+        /* LIVE badge */
+        .live-badge {
+            background: #c00;
+            color: #fff;
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            animation: blink 1s infinite;
+        }
+        .live-score { font-weight: 900; color: #fff; font-size: 1rem; }
+
+        /* ── STAT MINI ── */
+        .stat-bar { margin-top: 6px; }
+        .stat-bar-row { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; font-size: 0.62rem; color: #888; }
+        .stat-bar-track { flex: 1; height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+        .stat-bar-fill { height: 100%; background: #ff6b00; border-radius: 2px; transition: width 0.5s; }
+
+        /* ── AUTHOR CARD ── */
+        .author-card {
+            background: rgba(10,5,0,0.75);
+            border: 1px solid rgba(255,107,0,0.2);
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 6px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            backdrop-filter: blur(4px);
+        }
+        .author-av {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b00, #c43a00);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-weight: 900; font-size: 0.85rem; flex-shrink: 0;
+            border: 2px solid rgba(255,107,0,0.4);
+        }
+        .author-name { color: #eee; font-size: 0.82rem; font-weight: 700; }
+        .author-tip { color: #888; font-size: 0.68rem; margin-top: 1px; }
+        .author-pick { color: #ff6b00; font-size: 0.72rem; font-weight: 700; margin-top: 5px; }
+        .author-stat { display: flex; gap: 8px; margin-top: 4px; }
+        .author-stat span { font-size: 0.62rem; color: #888; background: rgba(255,107,0,0.1); border-radius: 4px; padding: 2px 6px; }
+        .author-stat span b { color: #ff6b00; }
+
+        /* ── LIG TABLOSU ── */
+        .lig-table { width: 100%; font-size: 0.73rem; color: #eee; border-collapse: collapse; }
+        .lig-table th { color: #ff6b00; border-bottom: 1px solid rgba(255,107,0,0.3); padding: 6px 5px; text-align: left; background: rgba(255,107,0,0.05); }
+        .lig-table th.center, .lig-table td.center { text-align: center; }
+        .lig-table td { padding: 6px 5px; border-bottom: 1px solid rgba(255,107,0,0.08); }
+        .lig-table tr:hover td { background: rgba(255,107,0,0.05); }
+        .lig-table td.puan { text-align: center; font-weight: 700; color: #ff6b00; }
+        .lig-table td.sira-gold { color: #ffd700; font-weight: 700; }
+        .lig-table td.sira-silver { color: #c0c0c0; font-weight: 700; }
+        .lig-table td.sira-bronze { color: #cd7f32; font-weight: 700; }
+        .form-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 1px; }
+        .form-w { background: #1a8; }
+        .form-d { background: #888; }
+        .form-l { background: #c00; }
+
+        /* ── SIDEBAR ── */
+        .bs-sidebar {
+            background: rgba(8, 4, 0, 0.92);
+            border-left: 1px solid rgba(255,107,0,0.2);
+            padding: 12px;
+            backdrop-filter: blur(8px);
+        }
+        .coupon-header {
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .coupon-badge {
+            background: #ff6b00;
+            color: #fff;
+            font-size: 0.65rem;
+            border-radius: 10px;
+            padding: 1px 8px;
+            font-weight: 700;
+        }
+        .coupon-empty {
+            color: #555;
+            font-size: 0.75rem;
+            text-align: center;
+            padding: 24px 0;
+            border: 1px dashed rgba(255,107,0,0.2);
+            border-radius: 8px;
+        }
+        .coupon-empty p { margin-top: 6px; font-size: 0.65rem; color: #444; }
+        .coupon-item {
+            background: rgba(255,107,0,0.08);
+            border: 1px solid rgba(255,107,0,0.25);
+            border-radius: 6px;
+            padding: 7px 9px;
+            margin-bottom: 5px;
+            position: relative;
+        }
+        .ci-match { font-size: 0.65rem; color: #888; }
+        .ci-pick { font-size: 0.78rem; color: #ff6b00; font-weight: 600; }
+        .ci-odd { font-size: 0.75rem; color: #fff; font-weight: 700; position: absolute; right: 9px; top: 50%; transform: translateY(-50%); }
+        .ci-remove { position: absolute; right: 30px; top: 6px; color: #555; font-size: 0.7rem; cursor: pointer; }
+        .ci-remove:hover { color: #f55; }
+        .coupon-total {
+            background: rgba(255,107,0,0.08);
+            border-radius: 6px;
+            padding: 8px 10px;
+            margin: 8px 0;
+            font-size: 0.75rem;
+            color: #aaa;
+            display: flex;
+            justify-content: space-between;
+        }
+        .coupon-total span { color: #ff6b00; font-weight: 700; }
+        .coupon-stake {
+            width: 100%;
+            background: rgba(255,107,0,0.06);
+            border: 1px solid rgba(255,107,0,0.3);
+            border-radius: 6px;
+            color: #fff;
+            padding: 7px 10px;
+            font-size: 0.82rem;
+            margin-bottom: 6px;
+            outline: none;
+        }
+        .coupon-stake:focus { border-color: #ff6b00; }
+        .coupon-play {
+            width: 100%;
+            background: linear-gradient(135deg, #ff6b00, #c43a00);
+            border: none;
+            color: #fff;
+            font-weight: 800;
+            border-radius: 6px;
+            padding: 10px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: opacity 0.2s;
+        }
+        .coupon-play:hover { opacity: 0.88; }
+        .coupon-clear { width: 100%; background: transparent; border: 1px solid rgba(255,107,0,0.2); color: #888; border-radius: 6px; padding: 6px; font-size: 0.7rem; cursor: pointer; margin-top: 5px; }
+        .coupon-clear:hover { border-color: #f55; color: #f55; }
+
+        /* Sidebar alt bilgi */
+        .sidebar-promo {
+            background: linear-gradient(135deg, rgba(255,107,0,0.15), rgba(255,60,0,0.08));
+            border: 1px solid rgba(255,107,0,0.3);
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+            text-align: center;
+        }
+        .sidebar-promo .promo-title { color: #ff6b00; font-size: 0.75rem; font-weight: 700; }
+        .sidebar-promo .promo-val { color: #fff; font-size: 1.1rem; font-weight: 900; margin: 3px 0; }
+        .sidebar-promo .promo-sub { color: #888; font-size: 0.65rem; }
+
+        .sidebar-popular { margin-top: 10px; }
+        .sidebar-popular .sp-title { color: #888; font-size: 0.68rem; margin-bottom: 6px; letter-spacing: 0.5px; }
+        .sp-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255,107,0,0.08);
+            font-size: 0.7rem;
+        }
+        .sp-item .sp-match { color: #ccc; }
+        .sp-item .sp-odd { color: #ff6b00; font-weight: 700; cursor: pointer; background: rgba(255,107,0,0.1); border-radius: 4px; padding: 2px 7px; }
+        .sp-item .sp-odd:hover { background: #ff6b00; color: #fff; }
+
+        /* ── LOGIN OVERLAY ── */
+        .login-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+        .login-box {
+            background: rgba(15,8,0,0.97);
+            border: 1px solid #ff6b00;
+            border-radius: 14px;
+            padding: 28px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(255,107,0,0.3);
+        }
+        .login-logo { color: #ff6b00; font-size: 1.4rem; font-weight: 900; letter-spacing: 2px; margin-bottom: 4px; }
+        .login-logo span { color: #fff; }
+        .login-box h3 { color: #fff; font-size: 0.95rem; margin-bottom: 4px; }
+        .login-box p { color: #888; font-size: 0.75rem; margin-bottom: 18px; }
+        .login-input {
+            width: 100%;
+            background: rgba(255,107,0,0.06);
+            border: 1px solid rgba(255,107,0,0.3);
+            border-radius: 8px;
+            color: #fff;
+            padding: 10px 12px;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            outline: none;
+        }
+        .login-input:focus { border-color: #ff6b00; }
+        .btn-login-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #ff6b00, #c43a00);
+            border: none;
+            color: #fff;
+            font-weight: 800;
+            border-radius: 8px;
+            padding: 11px;
+            font-size: 0.88rem;
+            cursor: pointer;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+        .btn-login-cancel { background: transparent; border: 1px solid rgba(255,107,0,0.2); color: #888; border-radius: 8px; padding: 7px; font-size: 0.75rem; cursor: pointer; width: 100%; }
+
+        /* ── HABER CARD ── */
+        .news-card {
+            background: rgba(10,5,0,0.75);
+            border: 1px solid rgba(255,107,0,0.2);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 6px;
+            display: flex;
+            gap: 10px;
+            backdrop-filter: blur(4px);
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        .news-card:hover { border-color: rgba(255,107,0,0.5); }
+        .news-thumb {
+            width: 60px; height: 60px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, rgba(255,107,0,0.3), rgba(255,60,0,0.1));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; flex-shrink: 0;
+        }
+        .news-tag { font-size: 0.62rem; color: #ff6b00; font-weight: 700; margin-bottom: 3px; }
+        .news-title { color: #eee; font-size: 0.8rem; font-weight: 600; line-height: 1.3; }
+        .news-time { color: #666; font-size: 0.65rem; margin-top: 4px; }
+    </style>
+</head>
+<body>
+
+<!-- ══ TOPBAR ══ -->
+<div class="bs-topbar">
+    <div class="bs-logo">
+        BAH<span>SET</span>
+        <small>SPOR BAHİS PLATFORMU</small>
+    </div>
+    <div class="bs-topright">
+        <h:panelGroup rendered="#{!kullaniciBean.girisYapildi}">
+            <div class="user-info">Hoş geldin! Giriş yap ya da üye ol</div>
+            <button type="button" class="btn-login-submit" onclick="window.location='giris.xhtml'">GİRİŞ YAP</button>
+            <button type="button" class="btn-top btn-kayit" onclick="window.location='kayit.xhtml'">ÜYE OL</button>
+        </h:panelGroup>
+        <h:panelGroup rendered="#{kullaniciBean.girisYapildi}">
+            <div class="user-info">
+                👤 <span>#{kullaniciBean.aktifKullanici.ad} #{kullaniciBean.aktifKullanici.soyad}</span>
+                &#160;|&#160;
+                💰 <span>#{kullaniciBean.aktifKullanici.bakiye} ₺</span>
+            </div>
+            <h:form style="display:inline;">
+                <h:commandButton value="💳 BAKİYE YÜKLE"
+                                 action="bakiyeyukle?faces-redirect=true"
+                                 styleClass="btn-top btn-bakiye"/>
+                <h:commandButton value="⚙️ ADMİN"
+                                 action="admin/index?faces-redirect=true"
+                                 styleClass="btn-top btn-bakiye"
+                                 rendered="#{kullaniciBean.admin}"/>
+                <h:commandButton value="ÇIKIŞ YAP"
+                                 action="#{kullaniciBean.cikisYap}"
+                                 styleClass="btn-top btn-giris"/>
+            </h:form>
+        </h:panelGroup>
+    </div>
+</div>
+
+<!-- ══ NAV ══ -->
+<div class="bs-nav">
+    <a href="#" class="active" onclick="switchTab('maclar',this);return false;">⚽ Maçlar</a>
+    <a href="#" onclick="switchTab('canli',this);return false;"><span class="live-dot"></span> Canlı <span class="nav-badge">3</span></a>
+    <a href="#" onclick="switchTab('tahminler',this);return false;">🎯 Tahminler</a>
+    <a href="#" onclick="switchTab('yazarlar',this);return false;">✍️ Yazarlar</a>
+    <h:panelGroup rendered="#{kullaniciBean.girisYapildi}">
+        <a href="kuponlarim.xhtml">🎫 Kuponlarım</a>
+    </h:panelGroup>
+    <a href="#" onclick="switchTab('yorumlar',this);return false;">💬 Yorumlar</a>
+    <a href="#" onclick="switchTab('lig',this);return false;">🏆 Lig Tablosu</a>
+    <a href="#" onclick="switchTab('haberler',this);return false;">📰 Haberler</a>
+    <a href="#" onclick="switchTab('spor',this);return false;">🎰 Spor Toto</a>
+    <a href="#" onclick="switchTab('istatistik',this);return false;">📊 İstatistik</a>
+</div>
+
+<!-- ══ TICKER ══ -->
+<div class="bs-ticker">
+    <div class="ticker-inner">
+        ⚽ GS 2-1 FB | 67' &#160;&#160;&#160;
+        🏀 Anadolu Efes 88-75 Fenerbahçe | BİTTİ &#160;&#160;&#160;
+        ⚽ Bayern 1-0 Leipzig | 34' &#160;&#160;&#160;
+        ⚽ Real Madrid - Barcelona | Bu gece 21:00 &#160;&#160;&#160;
+        🎾 Djokovic 2-1 Sinner | 3. Set &#160;&#160;&#160;
+        ⚽ Man City - Arsenal | 22:00 &#160;&#160;&#160;
+        🏈 NFL: Chiefs 24-17 Eagles | 3. Periyot &#160;&#160;&#160;
+    </div>
+</div>
+
+<!-- ══ BANNER ══ -->
+<div class="bs-banner">
+    <div class="banner-item banner-hot">
+        <div class="bi-title">🔥 EN YÜKSEK ORAN</div>
+        <div class="bi-val">18.50</div>
+        <div class="bi-sub">GS - FB | İlk Yarı GS</div>
+    </div>
+    <div class="banner-item">
+        <div class="bi-title">📅 BUGÜN MAÇ SAYISI</div>
+        <div class="bi-val">47</div>
+        <div class="bi-sub">8 ligden canlı</div>
+    </div>
+    <div class="banner-item">
+        <div class="bi-title">⚡ CANLI MAÇ</div>
+        <div class="bi-val">3</div>
+        <div class="bi-sub">Şu an oynanıyor</div>
+    </div>
+    <div class="banner-item">
+        <div class="bi-title">💰 JACKPOT</div>
+        <div class="bi-val">2.4M ₺</div>
+        <div class="bi-sub">Spor Toto bu hafta</div>
+    </div>
+    <div class="banner-item">
+        <div class="bi-title">🏆 EN İYİ YAZAR</div>
+        <div class="bi-val">%78</div>
+        <div class="bi-sub">Ahmet Kaya • Bu ay</div>
+    </div>
+    <div class="banner-item">
+        <div class="bi-title">🎁 HOŞGELDİN BONUSU</div>
+        <div class="bi-val">%100</div>
+        <div class="bi-sub">İlk yatırımda 500₺'ye kadar</div>
+    </div>
+</div>
+
+<!-- ══ BODY GRID ══ -->
+<div class="bs-body">
+    <div class="bs-main" id="main-content">
+
+        <!-- ─── TAB: MAÇLAR ─── -->
+        <div id="tab-maclar">
+            <div class="tab-row">
+                <button type="button" class="tab-btn active">Tümü</button>
+                <button type="button" class="tab-btn">Süper Lig</button>
+                <button type="button" class="tab-btn">Şampiyonlar Ligi</button>
+                <button type="button" class="tab-btn">Premier Lig</button>
+                <button type="button" class="tab-btn">La Liga</button>
+                <button type="button" class="tab-btn">Bundesliga</button>
+                <button type="button" class="tab-btn">Serie A</button>
+            </div>
+
+            <div class="bs-section-title">BUGÜNÜN MAÇLARI <span>Aktif maçlar</span></div>
+
+                <ui:repeat value="#{macBean.aktifMaclar}" var="m">
+                    <div class="match-card">
+                        <div class="match-top">
+                            <span class="match-league">⚽ Aktif Maç</span>
+                            <span class="match-time">#{m.tarih.hour}:#{m.tarih.minute lt 10 ? '0' : ''}#{m.tarih.minute}</span>
+                        </div>
+                        <div class="match-teams">
+                            <span class="match-team">#{m.evSahibi}</span>
+                            <div class="match-vs">vs</div>
+                            <span class="match-team right">#{m.deplasman}</span>
+                        </div>
+                        <div class="match-odds">
+                            <div class="odd-btn" onclick="addCoupon(this,'#{m.id}-EV','MS1 (#{m.evSahibi})','#{m.evOran}');return false;">
+                                <span class="odd-label">MS1</span>
+                                <span class="odd-val">#{m.evOran}</span>
+                            </div>
+                            <div class="odd-btn" onclick="addCoupon(this,'#{m.id}-BER','X (Beraberlik)','#{m.beraberOran}');return false;">
+                                <span class="odd-label">X</span>
+                                <span class="odd-val">#{m.beraberOran}</span>
+                            </div>
+                            <div class="odd-btn" onclick="addCoupon(this,'#{m.id}-DEP','MS2 (#{m.deplasman})','#{m.deplasmanOran}');return false;">
+                                <span class="odd-label">MS2</span>
+                                <span class="odd-val">#{m.deplasmanOran}</span>
+                            </div>
+                        </div>
+                    </div>
+                </ui:repeat>
+
+            <h:panelGroup rendered="#{empty macBean.aktifMaclar}">
+                <div class="match-card" style="text-align:center;padding:30px;color:#555;">
+                    <div style="font-size:1.5rem;margin-bottom:8px;">⚽</div>
+                    <div>Henüz aktif maç bulunmuyor.</div>
+                    <div style="font-size:0.7rem;margin-top:4px;">Admin panelinden maç eklenince burada görünecek.</div>
+                </div>
+            </h:panelGroup>
+
+        </div>
+
+        <!-- ─── TAB: CANLI ─── -->
+        <div id="tab-canli" style="display:none;">
+            <div class="bs-section-title">CANLI MAÇLAR <span>3 maç oynanıyor</span></div>
+
+            <div class="match-card" style="border-color:rgba(255,0,0,0.4);">
+                <div class="match-top">
+                    <span class="live-badge">● CANLI</span>
+                    <span class="match-time" style="color:#f55;">67'</span>
+                </div>
+                <div class="match-teams">
+                    <span class="match-team">Galatasaray <span class="live-score">2</span></span>
+                    <div class="match-vs">-</div>
+                    <span class="match-team right"><span class="live-score">1</span> Fenerbahçe</span>
+                </div>
+                <div class="stat-bar">
+                    <div class="stat-bar-row"><span style="width:30px;">Top</span><div class="stat-bar-track"><div class="stat-bar-fill" style="width:62%;"></div></div><span>%62</span></div>
+                    <div class="stat-bar-row"><span style="width:30px;">Şut</span><div class="stat-bar-track"><div class="stat-bar-fill" style="width:55%;"></div></div><span>11-9</span></div>
+                </div>
+                <div class="match-odds" style="margin-top:8px;">
+                    <div class="odd-btn" onclick="addCoupon(this,'GS-FB-CANLI','MS1 GS','1.40')"><span class="odd-label">MS1</span><span class="odd-val">1.40</span></div>
+                    <div class="odd-btn" onclick="addCoupon(this,'GS-FB-CANLI','X','4.50')"><span class="odd-label">X</span><span class="odd-val">4.50</span></div>
+                    <div class="odd-btn" onclick="addCoupon(this,'GS-FB-CANLI','MS2 FB','7.20')"><span class="odd-label">MS2</span><span class="odd-val">7.20</span></div>
+                    <div class="odd-btn" onclick="addCoupon(this,'GS-FB-CANLI-SG','Sonraki Gol GS','1.85')"><span class="odd-label">S.Gol GS</span><span class="odd-val">1.85</span></div>
+                </div>
+            </div>
+
+            <div class="match-card" style="border-color:rgba(255,0,0,0.4);">
+                <div class="match-top">
+                    <span class="live-badge">● CANLI</span>
+                    <span class="match-time" style="color:#f55;">34'</span>
+                </div>
+                <div class="match-teams">
+                    <span class="match-team">Bayern <span class="live-score">1</span></span>
+                    <div class="match-vs">-</div>
+                    <span class="match-team right"><span class="live-score">0</span> Leipzig</span>
+                </div>
+                <div class="match-odds" style="margin-top:8px;">
+                    <div class="odd-btn" onclick="addCoupon(this,'BAY-LEI-C','MS1 Bayern','1.55')"><span class="odd-label">MS1</span><span class="odd-val">1.55</span></div>
+                    <div class="odd-btn" onclick="addCoupon(this,'BAY-LEI-C','X','4.20')"><span class="odd-label">X</span><span class="odd-val">4.20</span></div>
+                    <div class="odd-btn" onclick="addCoupon(this,'BAY-LEI-C','MS2 Leipzig','6.50')"><span class="odd-label">MS2</span><span class="odd-val">6.50</span></div>
+                    <div class="odd-btn" onclick="addCoupon(this,'BAY-LEI-C-25','2.5 Üst','1.72')"><span class="odd-label">2.5 Üst</span><span class="odd-val">1.72</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── TAB: TAHMİNLER ─── -->
+        <div id="tab-tahminler" style="display:none;">
+            <div class="bs-section-title">YAPAY ZEKA TAHMİNLERİ <span>Bugün için</span></div>
+            <div class="author-card">
+                <div class="author-av">🤖</div>
+                <div>
+                    <div class="author-name">BahSet AI Analizi</div>
+                    <div class="author-tip">Son 10.000 maç verisi ile hesaplandı</div>
+                    <div class="author-pick">Galatasaray - Fenerbahçe: MS1 önerisi</div>
+                    <div class="author-stat">
+                        <span>MS1: <b>%54</b></span>
+                        <span>KG Var: <b>%61</b></span>
+                        <span>2.5 Üst: <b>%72</b></span>
+                        <span>Güven: <b>Yüksek</b></span>
+                    </div>
+                </div>
+            </div>
+            <div class="author-card">
+                <div class="author-av">🤖</div>
+                <div>
+                    <div class="author-name">BahSet AI Analizi</div>
+                    <div class="author-tip">Son 10.000 maç verisi ile hesaplandı</div>
+                    <div class="author-pick">Real Madrid - Barcelona: KG Var + 2.5 Üst kombine</div>
+                    <div class="author-stat">
+                        <span>MS1: <b>%42</b></span>
+                        <span>KG Var: <b>%78</b></span>
+                        <span>3.5 Üst: <b>%44</b></span>
+                        <span>Güven: <b>Orta</b></span>
+                    </div>
+                </div>
+            </div>
+            <div class="author-card">
+                <div class="author-av">🤖</div>
+                <div>
+                    <div class="author-name">BahSet AI Analizi</div>
+                    <div class="author-tip">Son 10.000 maç verisi ile hesaplandı</div>
+                    <div class="author-pick">Man City - Arsenal: MS1 + 2.5 Üst kombine</div>
+                    <div class="author-stat">
+                        <span>MS1: <b>%58</b></span>
+                        <span>KG Var: <b>%65</b></span>
+                        <span>2.5 Üst: <b>%69</b></span>
+                        <span>Güven: <b>Yüksek</b></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── TAB: YAZARLAR ─── -->
+        <div id="tab-yazarlar" style="display:none;">
+            <div class="bs-section-title">YAZAR TAHMİNLERİ <span>Bu hafta 24 tahmin</span></div>
+            <div class="author-card">
+                <div class="author-av">AK</div>
+                <div style="flex:1;">
+                    <div class="author-name">Ahmet Kaya</div>
+                    <div class="author-tip">12 yıllık analist • Süper Lig uzmanı</div>
+                    <div class="author-pick">GS - FB: Galatasaray kazanır (MS1) — Oran: 1.85</div>
+                    <div class="author-stat">
+                        <span>Bu ay: <b style="color:#1a8;">%78 isabet</b></span>
+                        <span>Toplam: <b>342 tahmin</b></span>
+                        <span>ROI: <b style="color:#ff6b00;">+%24</b></span>
+                    </div>
+                </div>
+            </div>
+            <div class="author-card">
+                <div class="author-av">MO</div>
+                <div style="flex:1;">
+                    <div class="author-name">Mert Öztürk</div>
+                    <div class="author-tip">Şampiyonlar Ligi uzmanı • UEFA takipçisi</div>
+                    <div class="author-pick">Real - Barca: KG Var + 2.5 Üst — Kombine Oran: 2.55</div>
+                    <div class="author-stat">
+                        <span>Bu ay: <b style="color:#1a8;">%71 isabet</b></span>
+                        <span>Toplam: <b>218 tahmin</b></span>
+                        <span>ROI: <b style="color:#ff6b00;">+%18</b></span>
+                    </div>
+                </div>
+            </div>
+            <div class="author-card">
+                <div class="author-av">SY</div>
+                <div style="flex:1;">
+                    <div class="author-name">Selin Yıldız</div>
+                    <div class="author-tip">İstatistik odaklı analist • Veri bilimci</div>
+                    <div class="author-pick">Man City - Arsenal: MS1 + 2.5 Üst — Oran: 3.28</div>
+                    <div class="author-stat">
+                        <span>Bu ay: <b style="color:#1a8;">%68 isabet</b></span>
+                        <span>Toplam: <b>189 tahmin</b></span>
+                        <span>ROI: <b style="color:#ff6b00;">+%31</b></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── TAB: YORUMLAR ─── -->
+        <div id="tab-yorumlar" style="display:none;">
+            <div class="bs-section-title">KULLANICI YORUMLARI <span>47 yorum bugün</span></div>
+            <div class="match-card">
+                <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                    <span style="color:#ff6b00;font-size:0.72rem;font-weight:700;">Kullanıcı47</span>
+                    <span style="color:#666;font-size:0.65rem;">10 dk önce</span>
+                </div>
+                <div style="color:#eee;font-size:0.8rem;line-height:1.4;">Galatasaray bu sezonu kapatıyor, Fener'in deplasmanda hiç şansı yok bence. Ev sahibi avantajı çok büyük bu derbide.</div>
+                <div style="display:flex;gap:8px;margin-top:6px;">
+                    <span style="font-size:0.65rem;color:#888;cursor:pointer;">👍 24</span>
+                    <span style="font-size:0.65rem;color:#888;cursor:pointer;">👎 5</span>
+                    <span style="font-size:0.65rem;color:#ff6b00;cursor:pointer;">Yanıtla</span>
+                </div>
+            </div>
+            <div class="match-card">
+                <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                    <span style="color:#ff6b00;font-size:0.72rem;font-weight:700;">BahisGuru</span>
+                    <span style="color:#666;font-size:0.65rem;">25 dk önce</span>
+                </div>
+                <div style="color:#eee;font-size:0.8rem;line-height:1.4;">El Clasico'da gol yağmuru olur, her iki takım da skor yapar. KG Var 1.55 oranla çok değerli duruyor.</div>
+                <div style="display:flex;gap:8px;margin-top:6px;">
+                    <span style="font-size:0.65rem;color:#888;cursor:pointer;">👍 41</span>
+                    <span style="font-size:0.65rem;color:#888;cursor:pointer;">👎 3</span>
+                    <span style="font-size:0.65rem;color:#ff6b00;cursor:pointer;">Yanıtla</span>
+                </div>
+            </div>
+            <div class="match-card">
+                <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                    <span style="color:#ff6b00;font-size:0.72rem;font-weight:700;">OranAvcısı</span>
+                    <span style="color:#666;font-size:0.65rem;">1 saat önce</span>
+                </div>
+                <div style="color:#eee;font-size:0.8rem;line-height:1.4;">Man City evinde son 12 maçta sadece 1 mağlubiyet aldı. 1.95 oran kesinlikle değerli, MS1 + 2.5 Üst kombine yapıyorum.</div>
+                <div style="display:flex;gap:8px;margin-top:6px;">
+                    <span style="font-size:0.65rem;color:#888;cursor:pointer;">👍 18</span>
+                    <span style="font-size:0.65rem;color:#888;cursor:pointer;">👎 2</span>
+                    <span style="font-size:0.65rem;color:#ff6b00;cursor:pointer;">Yanıtla</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── TAB: LIG TABLOSU ─── -->
+        <div id="tab-lig" style="display:none;">
+            <div class="tab-row">
+                <button type="button" class="tab-btn active">Süper Lig</button>
+                <button type="button" class="tab-btn">Premier Lig</button>
+                <button type="button" class="tab-btn">La Liga</button>
+                <button type="button" class="tab-btn">Bundesliga</button>
+            </div>
+            <div class="bs-section-title">SÜPER LİG 2025-26 <span>18. Hafta sonrası</span></div>
+            <table class="lig-table">
+                <thead>
+                <tr>
+                    <th style="width:24px;">#</th>
+                    <th>Takım</th>
+                    <th class="center">O</th>
+                    <th class="center">G</th>
+                    <th class="center">B</th>
+                    <th class="center">M</th>
+                    <th class="center">A</th>
+                    <th class="center">Y</th>
+                    <th class="center">Av</th>
+                    <th class="center">Form</th>
+                    <th class="center" style="color:#ff6b00;">P</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="sira-gold">1</td><td>Galatasaray</td>
+                    <td class="center">18</td><td class="center">13</td><td class="center">3</td><td class="center">2</td>
+                    <td class="center">38</td><td class="center">16</td><td class="center">+22</td>
+                    <td class="center"><span class="form-dot form-w"></span><span class="form-dot form-w"></span><span class="form-dot form-d"></span><span class="form-dot form-w"></span><span class="form-dot form-w"></span></td>
+                    <td class="puan">42</td>
+                </tr>
+                <tr>
+                    <td class="sira-silver">2</td><td>Fenerbahçe</td>
+                    <td class="center">18</td><td class="center">12</td><td class="center">3</td><td class="center">3</td>
+                    <td class="center">34</td><td class="center">18</td><td class="center">+16</td>
+                    <td class="center"><span class="form-dot form-w"></span><span class="form-dot form-l"></span><span class="form-dot form-w"></span><span class="form-dot form-w"></span><span class="form-dot form-d"></span></td>
+                    <td class="puan">39</td>
+                </tr>
+                <tr>
+                    <td class="sira-bronze">3</td><td>Beşiktaş</td>
+                    <td class="center">18</td><td class="center">10</td><td class="center">4</td><td class="center">4</td>
+                    <td class="center">28</td><td class="center">20</td><td class="center">+8</td>
+                    <td class="center"><span class="form-dot form-w"></span><span class="form-dot form-w"></span><span class="form-dot form-l"></span><span class="form-dot form-d"></span><span class="form-dot form-w"></span></td>
+                    <td class="puan">34</td>
+                </tr>
+                <tr>
+                    <td>4</td><td>Trabzonspor</td>
+                    <td class="center">18</td><td class="center">9</td><td class="center">4</td><td class="center">5</td>
+                    <td class="center">25</td><td class="center">21</td><td class="center">+4</td>
+                    <td class="center"><span class="form-dot form-d"></span><span class="form-dot form-w"></span><span class="form-dot form-w"></span><span class="form-dot form-l"></span><span class="form-dot form-w"></span></td>
+                    <td class="puan">31</td>
+                </tr>
+                <tr>
+                    <td>5</td><td>Başakşehir</td>
+                    <td class="center">18</td><td class="center">8</td><td class="center">5</td><td class="center">5</td>
+                    <td class="center">22</td><td class="center">19</td><td class="center">+3</td>
+                    <td class="center"><span class="form-dot form-w"></span><span class="form-dot form-d"></span><span class="form-dot form-d"></span><span class="form-dot form-w"></span><span class="form-dot form-l"></span></td>
+                    <td class="puan">29</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ─── TAB: HABERLER ─── -->
+        <div id="tab-haberler" style="display:none;">
+            <div class="bs-section-title">SPOR HABERLERİ <span>Güncel</span></div>
+            <div class="news-card">
+                <div class="news-thumb">🔴</div>
+                <div>
+                    <div class="news-tag">SÜPER LİG • 2 saat önce</div>
+                    <div class="news-title">Galatasaray, Icardi ile 2 yıllık yeni sözleşme imzaladı</div>
+                    <div class="news-time">Transfermarkt değeri 28M Euro'ya yükseldi</div>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-thumb">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+                <div>
+                    <div class="news-tag">PREMİER LİG • 4 saat önce</div>
+                    <div class="news-title">Haaland sakatlandı, Man City - Arsenal maçı için şüpheli</div>
+                    <div class="news-time">Norveçli yıldız antrenmanda ayak bileğinden sakatlandı</div>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-thumb">⭐</div>
+                <div>
+                    <div class="news-tag">ŞAMPİYONLAR LİGİ • 6 saat önce</div>
+                    <div class="news-title">El Clasico öncesi Bellingham şüpheli, Vinicius ise hazır</div>
+                    <div class="news-time">Ancelotti son antrenmanda kadroyu açıklamadı</div>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-thumb">🦅</div>
+                <div>
+                    <div class="news-tag">SÜPER LİG • 8 saat önce</div>
+                    <div class="news-title">Fenerbahçe'den dev transfer hamlesi! Yıldız isim geliyor</div>
+                    <div class="news-time">İspanya'dan 3 yıllık anlaşma için prensip kararı alındı</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── TAB: SPOR TOTO ─── -->
+        <div id="tab-spor" style="display:none;">
+            <div class="bs-section-title">SPOR TOTO <span>Bu hafta</span></div>
+            <div class="match-card" style="text-align:center;padding:20px;border-color:rgba(255,107,0,0.4);">
+                <div style="color:#ff6b00;font-size:1.2rem;font-weight:900;margin-bottom:4px;">🎰 SPOR TOTO 1. TUR</div>
+                <div style="color:#ffd700;font-size:1.6rem;font-weight:900;margin:8px 0;">2.400.000 ₺</div>
+                <div style="color:#aaa;font-size:0.8rem;margin-bottom:12px;">Bu hafta büyük ikramiye! Son katılım: Cumartesi 18:00</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;">
+                    <div style="background:rgba(255,107,0,0.1);border:1px solid rgba(255,107,0,0.3);border-radius:6px;padding:8px;">
+                        <div style="color:#888;font-size:0.65rem;">14'lü sonuç</div>
+                        <div style="color:#ff6b00;font-size:0.9rem;font-weight:700;">Büyük</div>
+                    </div>
+                    <div style="background:rgba(255,107,0,0.1);border:1px solid rgba(255,107,0,0.3);border-radius:6px;padding:8px;">
+                        <div style="color:#888;font-size:0.65rem;">Katılım Bedeli</div>
+                        <div style="color:#ff6b00;font-size:0.9rem;font-weight:700;">5 ₺</div>
+                    </div>
+                    <div style="background:rgba(255,107,0,0.1);border:1px solid rgba(255,107,0,0.3);border-radius:6px;padding:8px;">
+                        <div style="color:#888;font-size:0.65rem;">Kalan Süre</div>
+                        <div style="color:#f55;font-size:0.9rem;font-weight:700;">02:14:38</div>
+                    </div>
+                </div>
+                <button type="button" class="coupon-play" style="max-width:200px;margin:0 auto;display:block;" onclick="showLogin()">HEMEN OYNA</button>
+            </div>
+        </div>
+
+        <!-- ─── TAB: İSTATİSTİK ─── -->
+        <div id="tab-istatistik" style="display:none;">
+            <div class="bs-section-title">MAÇA ÖZEL İSTATİSTİKLER</div>
+            <div class="match-card">
+                <div style="color:#ff6b00;font-size:0.82rem;font-weight:700;margin-bottom:10px;">⚽ Galatasaray - Fenerbahçe</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.75rem;color:#aaa;margin-bottom:10px;">
+                    <div>Gol Ort. (GS) <span style="color:#ff6b00;float:right;">2.4</span></div>
+                    <div>Gol Ort. (FB) <span style="color:#ff6b00;float:right;">1.9</span></div>
+                    <div>KG Var % <span style="color:#ff6b00;float:right;">%61</span></div>
+                    <div>2.5 Üst % <span style="color:#ff6b00;float:right;">%72</span></div>
+                    <div>İlk Yarı Gol % <span style="color:#ff6b00;float:right;">%38</span></div>
+                    <div>Kart Ortalaması <span style="color:#ff6b00;float:right;">4.2</span></div>
+                </div>
+                <div style="color:#aaa;font-size:0.7rem;margin-bottom:6px;">Son 5 Maç H2H:</div>
+                <div style="display:flex;gap:4px;">
+                    <span style="background:#1a8;color:#fff;font-size:0.65rem;padding:2px 7px;border-radius:4px;">GS 2-1</span>
+                    <span style="background:#888;color:#fff;font-size:0.65rem;padding:2px 7px;border-radius:4px;">0-0</span>
+                    <span style="background:#c00;color:#fff;font-size:0.65rem;padding:2px 7px;border-radius:4px;">FB 3-1</span>
+                    <span style="background:#1a8;color:#fff;font-size:0.65rem;padding:2px 7px;border-radius:4px;">GS 1-0</span>
+                    <span style="background:#888;color:#fff;font-size:0.65rem;padding:2px 7px;border-radius:4px;">1-1</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ─── SIDEBAR ─── -->
+    <div class="bs-sidebar">
+        <div class="coupon-header">
+            🎫 Kuponum <span class="coupon-badge" id="coupon-count">0</span>
+        </div>
+        <div id="coupon-list">
+            <div class="coupon-empty">
+                🎯<p>Oran seçerek kupona ekleyin</p>
+            </div>
+        </div>
+        <div id="coupon-footer" style="display:none;">
+            <div class="coupon-total">Toplam Oran <span id="total-odd">1.00</span></div>
+            <input class="coupon-stake" type="number" placeholder="Bahis tutarı (₺)" id="stake-input" oninput="calcWin();"/>
+            <div class="coupon-total" id="win-row" style="display:none;">Tahmini Kazanç <span id="win-amount">0 ₺</span></div>
+            <button type="button" class="coupon-play" onclick="playCoupon()">KUPONU OYNA 🎯</button>
+            <button type="button" class="coupon-clear" onclick="clearCoupon()">Kuponu Temizle</button>
+        </div>
+
+        <!-- PROMO -->
+        <div class="sidebar-promo">
+            <div class="promo-title">🎁 HOŞGELDİN BONUSU</div>
+            <div class="promo-val">%100 • 500₺'ye kadar</div>
+            <div class="promo-sub">İlk yatırımında çifte şans!</div>
+        </div>
+
+        <!-- POPÜLER ORANLAR -->
+        <div class="sidebar-popular">
+            <div class="sp-title">🔥 POPÜLER ORANLAR</div>
+            <div class="sp-item">
+                <span class="sp-match">GS - FB | MS1</span>
+                <span class="sp-odd" onclick="addCoupon(this,'GS-FB-POP','MS1 (Galatasaray)','1.85')">1.85</span>
+            </div>
+            <div class="sp-item">
+                <span class="sp-match">RM - Barca | KG Var</span>
+                <span class="sp-odd" onclick="addCoupon(this,'RM-BARCA-POP','KG Var','1.55')">1.55</span>
+            </div>
+            <div class="sp-item">
+                <span class="sp-match">MC - Arsenal | MS1</span>
+                <span class="sp-odd" onclick="addCoupon(this,'MC-ARS-POP','MS1 (Man City)','1.95')">1.95</span>
+            </div>
+            <div class="sp-item">
+                <span class="sp-match">Bayern - Leipzig | MS1</span>
+                <span class="sp-odd" onclick="addCoupon(this,'BAY-LEI-POP','MS1 (Bayern)','1.45')">1.45</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ─── LOGIN OVERLAY ─── -->
+<div class="login-overlay" id="login-overlay">
+    <div class="login-box">
+        <div class="login-logo">BAH<span>SET</span></div>
+        <h3>Giriş Yap</h3>
+        <p>Kupon oynamak için hesabına giriş yapman gerekiyor</p>
+        <input type="email" class="login-input" placeholder="E-posta adresi"/>
+        <input type="password" class="login-input" placeholder="Şifre"/>
+        <button type="button" class="btn-login-submit">GİRİŞ YAP</button>
+        <div style="font-size:0.72rem;color:#888;margin-bottom:10px;">
+            Hesabın yok mu? <a href="kayit.xhtml" style="color:#ff6b00;font-weight:700;">Hemen Üye Ol →</a>
+        </div>
+        <button type="button" class="btn-login-cancel" onclick="closeLogin()">Vazgeç</button>
+    </div>
+</div>
+
+<script type="text/javascript">
+    //<![CDATA[
+    var selections = {};
+    var totalOdd = 1.0;
+
+    function switchTab(id, el) {
+        var mc = document.getElementById('main-content');
+        var children = mc.children;
+        for (var i = 0; i < children.length; i++) { children[i].style.display = 'none'; }
+        var t = document.getElementById('tab-' + id);
+        if (t) { t.style.display = 'block'; }
+        var links = document.querySelectorAll('.bs-nav a');
+        for (var j = 0; j < links.length; j++) {
+            links[j].className = links[j].className.replace(' active','').replace('active','');
+        }
+        el.className += ' active';
+    }
+
+    function addCoupon(btn, match, pick, odd) {
+        // Tarayıcının varsayılan hareketini (sayfa yenileme) anında durdur
+        if (window.event) { window.event.preventDefault(); }
+
+        var key = match;
+        if (selections[key]) {
+            var oldBtn = selections[key].btn;
+            if (oldBtn && oldBtn.className) {
+                oldBtn.className = oldBtn.className.replace(' sel','').replace('sel','');
+            }
+            // Aynı butona tekrar basınca seçimi siliyoruz
+            if (oldBtn === btn) {
+                delete selections[key];
+                updateCoupon();
+                return false;
+            }
+        }
+
+        // Yeni seçim ekleme
+        selections[key] = { match: match, pick: pick, odd: parseFloat(odd), btn: btn };
+        if (btn.className && btn.className.indexOf('sel') === -1) {
+            btn.className += ' sel';
+        }
+        updateCoupon();
+        return false;
+    }
+
+    function updateCoupon() {
+        var list = document.getElementById('coupon-list');
+        var footer = document.getElementById('coupon-footer');
+        var count = document.getElementById('coupon-count');
+        var keys = Object.keys(selections);
+        count.textContent = keys.length;
+        if (keys.length === 0) {
+            list.innerHTML = '<div class="coupon-empty">🎯<p>Oran seçerek kupona ekleyin</p></div>';
+            footer.style.display = 'none';
+            totalOdd = 1.0;
+            return;
+        }
+        totalOdd = 1.0;
+        var html = '';
+        for (var i = 0; i < keys.length; i++) {
+            var s = selections[keys[i]];
+            totalOdd *= s.odd;
+            html += '<div class="coupon-item">'
+                + '<div class="ci-remove" onclick="removeItem(\'' + keys[i] + '\');return false;">✕</div>'
+                + '<div class="ci-match">' + s.match + '</div>'
+                + '<div class="ci-pick">' + s.pick + '</div>'
+                + '<div class="ci-odd">' + s.odd.toFixed(2) + '</div>'
+                + '</div>';
+        }
+        list.innerHTML = html;
+        document.getElementById('total-odd').textContent = totalOdd.toFixed(2);
+        footer.style.display = 'block';
+        calcWin();
+    }
+
+    function removeItem(key) {
+        if (selections[key] && selections[key].btn && selections[key].btn.className) {
+            selections[key].btn.className = selections[key].btn.className.replace(' sel','').replace('sel','');
+        }
+        delete selections[key];
+        updateCoupon();
+        return false;
+    }
+
+    function clearCoupon() {
+        var keys = Object.keys(selections);
+        for (var i = 0; i < keys.length; i++) {
+            if (selections[keys[i]].btn && selections[keys[i]].btn.className) {
+                selections[keys[i]].btn.className = selections[keys[i]].btn.className.replace(' sel','').replace('sel','');
+            }
+        }
+        selections = {};
+        updateCoupon();
+    }
+
+    function calcWin() {
+        var stake = parseFloat(document.getElementById('stake-input').value) || 0;
+        var winRow = document.getElementById('win-row');
+        if (stake > 0) {
+            winRow.style.display = 'flex';
+            document.getElementById('win-amount').textContent = (stake * totalOdd).toFixed(2) + ' ₺';
+        } else { winRow.style.display = 'none'; }
+    }
+    function playCoupon() {
+        if (#{kullaniciBean.girisYapildi ? 'true' : 'false'}) {
+            window.location = 'kupon.xhtml';
+        } else {
+            window.location = 'giris.xhtml';
+        }
+    }
+    function showLogin() { window.location = 'giris.xhtml'; }
+    function closeLogin() { document.getElementById('login-overlay').style.display = 'none'; }
+    //]]>
+</script>
+
+</body>
+</html>

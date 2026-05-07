@@ -1,0 +1,108 @@
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="template.xhtml">
+
+    <ui:define name="title">Admin - Maç Yönetimi</ui:define>
+
+    <ui:define name="extraStyles">
+        .form-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:12px; }
+        .form-group { display:flex; flex-direction:column; gap:5px; }
+        .form-label { color:#888; font-size:0.72rem; font-weight:600; }
+        .form-input { background:rgba(255,107,0,0.06) !important; border:1px solid rgba(255,107,0,0.25) !important; border-radius:6px !important; color:#fff !important; padding:8px 10px !important; font-size:0.82rem !important; outline:none !important; width:100% !important; }
+        .form-input:focus { border-color:#ff6b00 !important; }
+        .btn-ekle { background:linear-gradient(135deg,#ff6b00,#c43a00); border:none; border-radius:6px; color:#fff; font-weight:700; font-size:0.82rem; padding:10px 24px; cursor:pointer; transition:opacity 0.2s; }
+        .btn-ekle:hover { opacity:0.85; }
+        .msg-basari { background:rgba(45,206,92,0.1); border:1px solid rgba(45,206,92,0.3); color:#2dce5c; border-radius:6px; padding:8px 12px; font-size:0.78rem; margin-bottom:12px; }
+        .msg-hata { background:rgba(255,0,0,0.1); border:1px solid rgba(255,0,0,0.3); color:#ff6b6b; border-radius:6px; padding:8px 12px; font-size:0.78rem; margin-bottom:12px; }
+        .mac-table { width:100%; border-collapse:collapse; font-size:0.78rem; }
+        .mac-table th { color:#ff6b00; border-bottom:1px solid rgba(255,107,0,0.3); padding:8px 10px; text-align:left; background:rgba(255,107,0,0.05); }
+        .mac-table td { padding:8px 10px; border-bottom:1px solid rgba(255,107,0,0.08); color:#ccc; }
+        .mac-table tr:hover td { background:rgba(255,107,0,0.04); }
+        .badge-aktif { background:rgba(45,206,92,0.15); color:#2dce5c; border-radius:4px; padding:2px 8px; font-size:0.65rem; font-weight:700; }
+        .badge-bitti { background:rgba(255,107,0,0.15); color:#ff6b00; border-radius:4px; padding:2px 8px; font-size:0.65rem; font-weight:700; }
+        .card-title { color:#ff6b00; font-size:0.82rem; font-weight:700; margin-bottom:14px; }
+    </ui:define>
+
+    <ui:define name="mainContent">
+        <div class="page-title">⚽ Maç Yönetimi</div>
+
+        <div class="card">
+            <div class="card-title">➕ Yeni Maç Ekle</div>
+            <h:form>
+                <h:outputText value="#{macBean.basariMesaji}" rendered="#{not empty macBean.basariMesaji}" styleClass="msg-basari"/>
+                <h:outputText value="#{macBean.hataMesaji}" rendered="#{not empty macBean.hataMesaji}" styleClass="msg-hata"/>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">🏠 EV SAHİBİ</label>
+                        <h:inputText value="#{macBean.yeniMac.evSahibi}" styleClass="form-input" placeholder="Galatasaray" required="true"/>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">✈️ DEPLASMAN</label>
+                        <h:inputText value="#{macBean.yeniMac.deplasman}" styleClass="form-input" placeholder="Fenerbahce" required="true"/>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">📅 TARİH / SAAT</label>
+                        <h:inputText value="#{macBean.tarihStr}" styleClass="form-input" placeholder="2026-05-29T20:00" required="true"/>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">📈 EV SAHİBİ ORAN</label>
+                        <h:inputText value="#{macBean.yeniMac.evOran}" styleClass="form-input" placeholder="1.85" required="true"/>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">📈 BERABERLİK ORAN</label>
+                        <h:inputText value="#{macBean.yeniMac.beraberOran}" styleClass="form-input" placeholder="3.40" required="true"/>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">📈 DEPLASMAN ORAN</label>
+                        <h:inputText value="#{macBean.yeniMac.deplasmanOran}" styleClass="form-input" placeholder="3.90" required="true"/>
+                    </div>
+                </div>
+                <h:commandButton value="➕ MAÇI EKLE" action="#{macBean.macEkle}" styleClass="btn-ekle"/>
+            </h:form>
+        </div>
+
+        <div class="card">
+            <div class="card-title">📋 Tüm Maçlar</div>
+            <table class="mac-table">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Ev Sahibi</th>
+                    <th>Deplasman</th>
+                    <th>Tarih</th>
+                    <th>Oranlar</th>
+                    <th>Durum</th>
+                    <th>İşlemler</th>
+                </tr>
+                </thead>
+                <tbody>
+                <ui:repeat value="#{macBean.tumMaclar}" var="m">
+                    <tr>
+                        <td>#{m.id}</td>
+                        <td style="font-weight:600;color:#eee;">#{m.evSahibi}</td>
+                        <td style="font-weight:600;color:#eee;">#{m.deplasman}</td>
+                        <td>#{m.tarih}</td>
+                        <td>
+                            <span style="color:#2dce5c;">#{m.evOran}</span> /
+                            <span style="color:#aaa;">#{m.beraberOran}</span> /
+                            <span style="color:#ff6b6b;">#{m.deplasmanOran}</span>
+                        </td>
+                        <td>
+                            <span class="#{m.durum == 'AKTIF' ? 'badge-aktif' : 'badge-bitti'}">#{m.durum}</span>
+                        </td>
+                        <td>
+
+                        </td>
+                    </tr>
+                </ui:repeat>
+                </tbody>
+            </table>
+        </div>
+    </ui:define>
+
+</ui:composition>

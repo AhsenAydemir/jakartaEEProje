@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+    <persistence-unit name="bahisPU" transaction-type="JTA">
+        <jta-data-source>jdbc/bahisDS</jta-data-source>
+        <class>com.example.bahisprojesi.entity.Kullanici</class>
+        <class>com.example.bahisprojesi.entity.Mac</class>
+        <class>com.example.bahisprojesi.entity.Kupon</class>
+        <class>com.example.bahisprojesi.entity.Kart</class>
+        <class>com.example.bahisprojesi.entity.BahisKalemi</class>
+        <properties>
+            <property name="eclipselink.ddl-generation" value="create-or-extend-tables"/>
+            <property name="eclipselink.ddl-generation.output-mode" value="database"/>
+            <property name="eclipselink.logging.level" value="FINE"/>
+        </properties>
+    </persistence-unit>
+</persistence>

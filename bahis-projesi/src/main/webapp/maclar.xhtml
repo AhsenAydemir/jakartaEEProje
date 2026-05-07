@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Maçlar</title>
+    <h:outputText escape="false" value="&lt;link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css'/&gt;"/>
+</h:head>
+<h:body>
+    <nav class="navbar navbar-dark bg-dark px-3">
+        <span class="navbar-brand fw-bold">⚽ BahSet</span>
+        <div class="d-flex align-items-center gap-2">
+            <span class="text-white me-2">
+                👤 #{kullaniciBean.aktifKullanici.ad} |
+                💰 #{kullaniciBean.aktifKullanici.bakiye} TL
+            </span>
+            <a href="bakiyeyukle.xhtml" class="btn btn-sm btn-outline-success">Bakiye Yükle</a>
+            <h:panelGroup rendered="#{kullaniciBean.admin}">
+                <a href="admin/index.xhtml" class="btn btn-sm btn-danger ms-1">⚙️ Admin Panel</a>
+            </h:panelGroup>
+            <h:form styleClass="d-inline">
+                <h:commandButton value="Çıkış" action="#{kullaniciBean.cikisYap}"
+                                 styleClass="btn btn-sm btn-outline-secondary ms-1"/>
+            </h:form>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-3">
+        <h5 class="text-white mb-3">Aktif Maçlar</h5>
+        <table class="table table-dark table-striped table-hover">
+            <thead class="table-success">
+            <tr>
+                <th>Ev Sahibi</th>
+                <th>Deplasman</th>
+                <th>Tarih</th>
+                <th class="text-center">MS1</th>
+                <th class="text-center">X</th>
+                <th class="text-center">MS2</th>
+            </tr>
+            </thead>
+            <tbody>
+            <ui:repeat xmlns:ui="jakarta.faces.facelets"
+                       value="#{macBean.aktifMaclar}" var="m">
+                <tr>
+                    <td>#{m.evSahibi}</td>
+                    <td>#{m.deplasman}</td>
+                    <td>#{m.tarih}</td>
+                    <td class="text-center">
+                        <h:form>
+                            <h:commandButton value="#{m.evOran}"
+                                             action="#{kuponBean.tahminEkleForm}"
+                                             styleClass="btn btn-sm btn-outline-warning">
+                                <f:setPropertyActionListener target="#{kuponBean.seciliMacId}" value="#{m.id}"/>
+                                <f:setPropertyActionListener target="#{kuponBean.seciliTahmin}" value="EV"/>
+                            </h:commandButton>
+                        </h:form>
+                    </td>
+                    <td class="text-center">
+                        <h:form>
+                            <h:commandButton value="#{m.beraberOran}"
+                                             action="#{kuponBean.tahminEkleForm}"
+                                             styleClass="btn btn-sm btn-outline-warning">
+                                <f:setPropertyActionListener target="#{kuponBean.seciliMacId}" value="#{m.id}"/>
+                                <f:setPropertyActionListener target="#{kuponBean.seciliTahmin}" value="BERABERE"/>
+                            </h:commandButton>
+                        </h:form>
+                    </td>
+                    <td class="text-center">
+                        <h:form>
+                            <h:commandButton value="#{m.deplasmanOran}"
+                                             action="#{kuponBean.tahminEkleForm}"
+                                             styleClass="btn btn-sm btn-outline-warning">
+                                <f:setPropertyActionListener target="#{kuponBean.seciliMacId}" value="#{m.id}"/>
+                                <f:setPropertyActionListener target="#{kuponBean.seciliTahmin}" value="DEPLASMAN"/>
+                            </h:commandButton>
+                        </h:form>
+                    </td>
+                </tr>
+            </ui:repeat>
+            </tbody>
+        </table>
+
+        <h:form>
+            <h:commandButton value="🎫 Kuponumu Gör" action="kupon?faces-redirect=true"
+                             styleClass="btn btn-success me-2"/>
+            <h:commandButton value="📋 Kuponlarım" action="kuponlarim?faces-redirect=true"
+                             styleClass="btn btn-outline-light"/>
+        </h:form>
+    </div>
+</h:body>
+</html>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title><ui:insert name="title">BahSet Admin</ui:insert></title>
+    <h:outputStylesheet library="css" name="bootstrap.css"/>
+    <h:outputScript library="js" name="bootstrap.bundle.js"/>
+
+    <style type="text/css">
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+        body { background:#0a0500; min-height:100vh; color:#eee; }
+        .topbar { background:rgba(15,8,0,0.98); padding:10px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #ff6b00; }
+        .logo { color:#ff6b00; font-size:1.2rem; font-weight:900; letter-spacing:2px; text-decoration:none; }
+        .logo span { color:#fff; }
+        .admin-badge { background:#ff6b00; color:#fff; font-size:0.7rem; padding:2px 10px; border-radius:10px; font-weight:700; margin-left:10px; }
+        .layout { display:grid; grid-template-columns:200px 1fr; min-height:calc(100vh - 50px); }
+        .sidebar { background:rgba(20,10,0,0.95); border-right:1px solid rgba(255,107,0,0.2); padding:16px 0; }
+        .sidebar-title { color:#666; font-size:0.65rem; letter-spacing:1px; padding:0 16px; margin-bottom:8px; }
+        .sidebar a { display:block; padding:10px 16px; color:#aaa; text-decoration:none; font-size:0.8rem; border-left:3px solid transparent; transition:all 0.15s; }
+        .sidebar a:hover, .sidebar a.active { color:#ff6b00; border-left-color:#ff6b00; background:rgba(255,107,0,0.08); }
+        .main { padding:20px; }
+        .page-title { color:#ff6b00; font-size:1rem; font-weight:700; margin-bottom:16px; border-left:3px solid #ff6b00; padding-left:10px; }
+        .card { background:rgba(255,107,0,0.05); border:1px solid rgba(255,107,0,0.2); border-radius:10px; padding:20px; margin-bottom:20px; }
+        .btn-sonuc { background:rgba(255,107,0,0.15); border:1px solid rgba(255,107,0,0.3); color:#ff6b00; border-radius:4px; padding:3px 10px; font-size:0.7rem; cursor:pointer; }
+        .btn-sil { background:rgba(255,0,0,0.15); border:1px solid rgba(255,0,0,0.3); color:#f55; border-radius:4px; padding:3px 10px; font-size:0.7rem; cursor:pointer; }
+        <ui:insert name="extraStyles"/>
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div style="display:flex;align-items:center;">
+        <a class="logo" href="../index.xhtml">BAH<span>SET</span></a>
+        <span class="admin-badge">ADMIN PANELİ</span>
+    </div>
+    <h:form style="display:inline;">
+        <span style="color:#aaa;font-size:0.78rem;">👤 #{kullaniciBean.aktifKullanici.ad}</span>
+        &#160;&#160;
+        <h:commandButton value="Çıkış Yap" action="#{kullaniciBean.cikisYap}" styleClass="btn-sil"/>
+    </h:form>
+</div>
+
+<div class="layout">
+    <div class="sidebar">
+        <div class="sidebar-title">YÖNETİM</div>
+        <a href="index.xhtml" class="#{request.servletPath.contains('index') ? 'active' : ''}">📊 Dashboard</a>
+        <a href="macekle.xhtml" class="#{request.servletPath.contains('macekle') ? 'active' : ''}">⚽ Maç Yönetimi</a>
+        <a href="sonuclandir.xhtml" class="#{request.servletPath.contains('sonuclandir') ? 'active' : ''}">🏁 Sonuçlandır</a>
+        <a href="kullanicilar.xhtml" class="#{request.servletPath.contains('kullanicilar') ? 'active' : ''}">👥 Kullanıcılar</a>
+        <a href="kuponlar.xhtml" class="#{request.servletPath.contains('kuponlar') ? 'active' : ''}">🎫 Kuponlar</a>
+        <a href="../index.xhtml">🏠 Ana Sayfa</a>
+    </div>
+
+    <div class="main">
+        <ui:insert name="mainContent"/>
+    </div>
+</div>
+
+</body>
+</html>

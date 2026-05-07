@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xml:lang="tr" lang="tr">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>BahSet - Bakiye Yükle</title>
+    <style type="text/css">
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+
+        body {
+            min-height:100vh;
+            background-image: url('resources/images/img.png');
+            background-size:cover;
+            background-position:center;
+            background-attachment:fixed;
+            display:flex;
+            flex-direction:column;
+        }
+
+        body::before {
+            content:'';
+            position:fixed;
+            inset:0;
+            background:rgba(8,4,0,0.78);
+            z-index:0;
+            pointer-events:none;
+        }
+
+        .topbar {
+            background:rgba(15,8,0,0.95);
+            padding:10px 24px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            border-bottom:2px solid #ff6b00;
+            position:relative;
+            z-index:10;
+        }
+        .logo { color:#ff6b00; font-size:1.3rem; font-weight:900; letter-spacing:2px; text-decoration:none; }
+        .logo span { color:#fff; }
+        .user-info { color:#aaa; font-size:0.8rem; }
+        .user-info span { color:#ff6b00; font-weight:700; }
+
+        .main {
+            flex:1;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:30px 20px;
+            position:relative;
+            z-index:5;
+        }
+
+        .card {
+            background:rgba(12,6,0,0.94);
+            border:1px solid rgba(255,107,0,0.4);
+            border-radius:16px;
+            width:100%;
+            max-width:480px;
+            box-shadow:0 20px 60px rgba(255,107,0,0.2);
+            overflow:hidden;
+        }
+
+        .card-header {
+            background:linear-gradient(135deg,#c43a00,#ff6b00);
+            padding:22px 28px;
+            text-align:center;
+        }
+        .card-header h3 { color:#fff; font-size:1.1rem; font-weight:900; letter-spacing:1px; }
+        .card-header p { color:rgba(255,255,255,0.75); font-size:0.78rem; margin-top:4px; }
+
+        .card-body { padding:28px; }
+
+        /* BAKİYE GÖSTER */
+        .bakiye-box {
+            background:rgba(255,107,0,0.1);
+            border:1px solid rgba(255,107,0,0.3);
+            border-radius:10px;
+            padding:14px;
+            text-align:center;
+            margin-bottom:20px;
+        }
+        .bakiye-box .label { color:#aaa; font-size:0.72rem; margin-bottom:4px; }
+        .bakiye-box .amount { color:#ff6b00; font-size:1.6rem; font-weight:900; }
+
+        /* MIKTAR SEÇ */
+        .miktar-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:16px; }
+        .miktar-btn {
+            background:rgba(255,107,0,0.08);
+            border:1px solid rgba(255,107,0,0.25);
+            border-radius:8px;
+            color:#ff6b00;
+            font-size:0.82rem;
+            font-weight:700;
+            padding:10px;
+            cursor:pointer;
+            transition:all 0.15s;
+            text-align:center;
+        }
+        .miktar-btn:hover { background:#ff6b00; color:#fff; border-color:#ff6b00; }
+
+        .form-group { margin-bottom:14px; }
+        .form-label { color:#aaa; font-size:0.78rem; font-weight:600; display:block; margin-bottom:6px; letter-spacing:0.5px; }
+
+        .form-input {
+            width:100% !important;
+            background:rgba(255,107,0,0.06) !important;
+            border:1px solid rgba(255,107,0,0.25) !important;
+            border-radius:8px !important;
+            color:#fff !important;
+            padding:11px 14px !important;
+            font-size:0.88rem !important;
+            outline:none !important;
+            transition:border-color 0.2s !important;
+            letter-spacing:1px;
+        }
+        .form-input:focus { border-color:#ff6b00 !important; box-shadow:0 0 0 3px rgba(255,107,0,0.15) !important; }
+        .form-input::placeholder { color:rgba(255,255,255,0.2) !important; letter-spacing:0; }
+
+        .kart-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+        .btn-yukle {
+            width:100%;
+            background:linear-gradient(135deg,#ff6b00,#c43a00);
+            border:none;
+            border-radius:8px;
+            color:#fff;
+            font-weight:800;
+            font-size:1rem;
+            padding:13px;
+            cursor:pointer;
+            transition:opacity 0.2s;
+            letter-spacing:0.5px;
+            margin-top:6px;
+        }
+        .btn-yukle:hover { opacity:0.88; }
+
+        .msg-hata {
+            background:rgba(255,0,0,0.08);
+            border:1px solid rgba(255,0,0,0.2);
+            color:#ff6b6b;
+            border-radius:6px;
+            padding:8px 12px;
+            font-size:0.78rem;
+            margin-bottom:12px;
+            display:block;
+        }
+
+        .card-footer {
+            background:rgba(0,0,0,0.3);
+            padding:14px 28px;
+            text-align:center;
+            border-top:1px solid rgba(255,255,255,0.06);
+        }
+        .card-footer a { color:#ff6b00; text-decoration:none; font-size:0.85rem; font-weight:600; }
+        .card-footer a:hover { text-decoration:underline; }
+
+        .guvenli {
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:6px;
+            color:#555;
+            font-size:0.68rem;
+            margin-top:10px;
+        }
+
+        .bottom-bar {
+            background:rgba(0,0,0,0.6);
+            text-align:center;
+            padding:10px;
+            color:rgba(255,255,255,0.3);
+            font-size:0.72rem;
+            position:relative;
+            z-index:10;
+        }
+
+        .msg-basari {
+            background:rgba(45,206,92,0.08);
+            border:1px solid rgba(45,206,92,0.2);
+            color:#2dce5c;
+            border-radius:6px;
+            padding:8px 12px;
+            font-size:0.78rem;
+            margin-bottom:12px;
+            display:block;
+        }
+    </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <a class="logo" href="index.xhtml">BAH<span>SET</span></a>
+    <div class="user-info">
+        👤 <span>#{kullaniciBean.aktifKullanici.ad} #{kullaniciBean.aktifKullanici.soyad}</span>
+        &#160;|&#160;
+        Mevcut Bakiye: <span>#{kullaniciBean.aktifKullanici.bakiye} ₺</span>
+    </div>
+</div>
+
+<div class="main">
+    <div class="card">
+
+        <!-- BAŞLIK -->
+        <div class="card-header">
+            <h3>💳 BAKİYE YÜKLE</h3>
+            <p>Kredi/banka kartınızla güvenli ödeme</p>
+        </div>
+
+        <div class="card-body">
+
+            <!-- MEVCUT BAKİYE -->
+            <div class="bakiye-box">
+                <div class="label">MEVCUT BAKİYENİZ</div>
+                <div class="amount">#{kullaniciBean.aktifKullanici.bakiye} ₺</div>
+            </div>
+
+            <h:form>
+                <h:outputText value="#{kullaniciBean.hatamesaji}"
+                              rendered="#{not empty kullaniciBean.hatamesaji}"
+                              styleClass="msg-hata"/>
+                <h:outputText value="#{kullaniciBean.basariMesaji}"
+                              rendered="#{not empty kullaniciBean.basariMesaji}"
+                              styleClass="msg-basari"/>
+
+                <!-- HIZLI MİKTAR SEÇ -->
+                <div class="form-label">⚡ HIZLI MİKTAR SEÇ</div>
+                <div class="miktar-grid">
+                    <div class="miktar-btn" onclick="setMiktar(50)">50 ₺</div>
+                    <div class="miktar-btn" onclick="setMiktar(100)">100 ₺</div>
+                    <div class="miktar-btn" onclick="setMiktar(250)">250 ₺</div>
+                    <div class="miktar-btn" onclick="setMiktar(500)">500 ₺</div>
+                    <div class="miktar-btn" onclick="setMiktar(1000)">1.000 ₺</div>
+                    <div class="miktar-btn" onclick="setMiktar(2500)">2.500 ₺</div>
+                </div>
+
+                <!-- KART BİLGİLERİ -->
+                <div class="form-group">
+                    <label class="form-label">💳 KART NUMARASI</label>
+                    <h:inputText value="#{kartBean.yeniKart.kartNo}"
+                                 styleClass="form-input"
+                                 placeholder="1234 5678 9012 3456"
+                                 maxlength="19"/>
+                </div>
+
+                <div class="kart-row">
+                    <div class="form-group">
+                        <label class="form-label">📅 SON KULLANMA</label>
+                        <h:inputText value="#{kartBean.yeniKart.sonKullanmaTarihi}"
+                                     styleClass="form-input"
+                                     placeholder="MM/YY"
+                                     maxlength="5"/>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">🔒 CVV</label>
+                        <h:inputSecret value="#{kartBean.yeniKart.cvv}"
+                                       styleClass="form-input"
+                                       placeholder="***"
+                                       maxlength="3"
+                                       redisplay="true"/>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">💰 YÜKLENECEK MİKTAR (₺)</label>
+                    <h:inputText value="#{kullaniciBean.yuklenecekMiktar}"
+                                 styleClass="form-input"
+                                 placeholder="Min. 10 ₺"
+                                 id="miktarInput"/>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">👤 KART SAHİBİ</label>
+                    <h:inputText value="#{kartBean.yeniKart.kartSahibi}"
+                                 styleClass="form-input"
+                                 placeholder="Ad Soyad"/>
+                </div>
+
+                <h:commandButton value="BAKİYEYİ YÜKLE 💳"
+                                 action="#{kullaniciBean.bakiyeYukleVeKartKaydet}"
+                                 styleClass="btn-yukle"/>
+
+                <div class="guvenli">🔐 256-bit SSL ile güvenli ödeme</div>
+            </h:form>
+        </div>
+
+        <div class="card-footer">
+            <a href="index.xhtml">← Ana Sayfaya Dön</a>
+        </div>
+    </div>
+</div>
+
+<div class="bottom-bar">© 2026 BAHSet — 18 yaş altı kullanıcılar sitemizi kullanamaz.</div>
+
+<script type="text/javascript">
+    //<![CDATA[
+    function setMiktar(miktar) {
+        var inputs = document.querySelectorAll('input[type="text"]');
+        for (var i = 0; i < inputs.length; i++) {
+            if (inputs[i].id && inputs[i].id.indexOf('miktarInput') !== -1) {
+                inputs[i].value = miktar;
+                break;
+            }
+        }
+    }
+    //]]>
+</script>
+
+</body>
+</html>

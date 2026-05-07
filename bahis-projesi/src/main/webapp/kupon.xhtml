@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xml:lang="tr" lang="tr">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>BahSet - Kupon Oluştur</title>
+    <style type="text/css">
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+        body {
+            min-height:100vh;
+            background-image: url('resources/images/img.png');
+            background-size:cover;
+            background-position:center;
+            background-attachment:fixed;
+            display:flex;
+            flex-direction:column;
+        }
+        body::before {
+            content:'';
+            position:fixed;
+            inset:0;
+            background:rgba(8,4,0,0.78);
+            z-index:0;
+            pointer-events:none;
+        }
+        .topbar {
+            background:rgba(15,8,0,0.95);
+            padding:10px 24px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            border-bottom:2px solid #ff6b00;
+            position:relative;
+            z-index:10;
+        }
+        .logo { color:#ff6b00; font-size:1.3rem; font-weight:900; letter-spacing:2px; text-decoration:none; }
+        .logo span { color:#fff; }
+        .user-info { color:#aaa; font-size:0.8rem; }
+        .user-info span { color:#ff6b00; font-weight:700; }
+        .main {
+            flex:1;
+            display:grid;
+            grid-template-columns:1fr 340px;
+            gap:16px;
+            padding:16px;
+            position:relative;
+            z-index:5;
+            max-width:1200px;
+            margin:0 auto;
+            width:100%;
+        }
+        .mac-panel { display:flex; flex-direction:column; gap:10px; }
+        .panel-title {
+            color:#ff6b00;
+            font-size:0.85rem;
+            font-weight:700;
+            border-left:3px solid #ff6b00;
+            padding-left:8px;
+            margin-bottom:4px;
+        }
+        .mac-card {
+            background:rgba(12,6,0,0.88);
+            border:1px solid rgba(255,107,0,0.2);
+            border-radius:10px;
+            padding:12px;
+            backdrop-filter:blur(4px);
+            transition:border-color 0.2s;
+        }
+        .mac-card:hover { border-color:rgba(255,107,0,0.5); }
+        .mac-top {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:8px;
+        }
+        .mac-lig {
+            font-size:0.65rem;
+            color:#999;
+            background:rgba(255,107,0,0.12);
+            border:1px solid rgba(255,107,0,0.2);
+            padding:2px 8px;
+            border-radius:4px;
+        }
+        .mac-saat { color:#ff6b00; font-size:0.72rem; font-weight:600; }
+        .mac-teams {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            margin-bottom:10px;
+        }
+        .mac-team { color:#eee; font-size:0.88rem; font-weight:600; flex:1; }
+        .mac-team.right { text-align:right; }
+        .mac-vs { color:#555; font-size:0.72rem; padding:0 10px; }
+        .mac-oranlar { display:flex; gap:6px; }
+        .oran-form { flex:1; }
+        .oran-btn {
+            width:100%;
+            background:rgba(255,107,0,0.08);
+            border:1px solid rgba(255,107,0,0.2);
+            border-radius:6px;
+            padding:8px 4px;
+            text-align:center;
+            cursor:pointer;
+            transition:all 0.15s;
+            color:#fff;
+        }
+        .oran-btn:hover { background:#ff6b00; border-color:#ff6b00; }
+        .oran-btn.secili { background:#ff6b00; border-color:#ff6b00; }
+        .oran-label { font-size:0.62rem; color:#aaa; display:block; }
+        .oran-val { font-size:0.88rem; font-weight:700; color:#ff6b00; display:block; }
+        .oran-btn:hover .oran-val, .oran-btn.secili .oran-val { color:#fff; }
+        .oran-btn:hover .oran-label, .oran-btn.secili .oran-label { color:rgba(255,255,255,0.8); }
+        .kupon-panel {
+            background:rgba(12,6,0,0.92);
+            border:1px solid rgba(255,107,0,0.3);
+            border-radius:12px;
+            padding:16px;
+            height:fit-content;
+            position:sticky;
+            top:16px;
+            backdrop-filter:blur(8px);
+        }
+        .kupon-title {
+            color:#fff;
+            font-size:0.88rem;
+            font-weight:700;
+            margin-bottom:12px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+        }
+        .kupon-badge {
+            background:#ff6b00;
+            color:#fff;
+            font-size:0.65rem;
+            border-radius:10px;
+            padding:2px 8px;
+            font-weight:700;
+        }
+        .kupon-bos {
+            color:#555;
+            font-size:0.78rem;
+            text-align:center;
+            padding:24px 0;
+            border:1px dashed rgba(255,107,0,0.2);
+            border-radius:8px;
+            margin-bottom:12px;
+        }
+        .kupon-item {
+            background:rgba(255,107,0,0.08);
+            border:1px solid rgba(255,107,0,0.2);
+            border-radius:8px;
+            padding:10px;
+            margin-bottom:8px;
+            position:relative;
+        }
+        .ki-mac { font-size:0.68rem; color:#aaa; margin-bottom:3px; }
+        .ki-tahmin { font-size:0.8rem; color:#ff6b00; font-weight:700; }
+        .ki-oran { position:absolute; right:10px; top:50%; transform:translateY(-50%); color:#fff; font-weight:700; font-size:0.8rem; }
+        .kupon-ozet {
+            background:rgba(255,107,0,0.06);
+            border:1px solid rgba(255,107,0,0.15);
+            border-radius:8px;
+            padding:10px;
+            margin:10px 0;
+        }
+        .ozet-row {
+            display:flex;
+            justify-content:space-between;
+            font-size:0.75rem;
+            color:#aaa;
+            margin-bottom:5px;
+        }
+        .ozet-row:last-child { margin-bottom:0; }
+        .ozet-row span { color:#ff6b00; font-weight:700; }
+        .ozet-row.kazanc span { color:#2dce5c; font-size:0.88rem; }
+        .miktar-input {
+            width:100% !important;
+            background:rgba(255,107,0,0.06) !important;
+            border:1px solid rgba(255,107,0,0.3) !important;
+            border-radius:8px !important;
+            color:#fff !important;
+            padding:10px 12px !important;
+            font-size:0.88rem !important;
+            outline:none !important;
+            margin-bottom:10px !important;
+        }
+        .miktar-input:focus { border-color:#ff6b00 !important; }
+        .btn-onayla {
+            width:100%;
+            background:linear-gradient(135deg,#ff6b00,#c43a00);
+            border:none;
+            border-radius:8px;
+            color:#fff;
+            font-weight:800;
+            font-size:0.9rem;
+            padding:12px;
+            cursor:pointer;
+            letter-spacing:0.5px;
+            transition:opacity 0.2s;
+        }
+        .btn-onayla:hover { opacity:0.88; }
+        .btn-don {
+            width:100%;
+            background:transparent;
+            border:1px solid rgba(255,107,0,0.2);
+            border-radius:8px;
+            color:#888;
+            font-size:0.78rem;
+            padding:8px;
+            cursor:pointer;
+            margin-top:6px;
+            text-decoration:none;
+            display:block;
+            text-align:center;
+        }
+        .btn-don:hover { border-color:#ff6b00; color:#ff6b00; }
+        .msg-basari {
+            background:rgba(45,206,92,0.1);
+            border:1px solid rgba(45,206,92,0.3);
+            color:#2dce5c;
+            border-radius:8px;
+            padding:10px 12px;
+            font-size:0.8rem;
+            margin-bottom:12px;
+            text-align:center;
+            display:block;
+        }
+        .msg-hata {
+            background:rgba(255,0,0,0.08);
+            border:1px solid rgba(255,0,0,0.2);
+            color:#ff6b6b;
+            border-radius:8px;
+            padding:10px 12px;
+            font-size:0.8rem;
+            margin-bottom:12px;
+            text-align:center;
+            display:block;
+        }
+        .bakiye-info {
+            font-size:0.72rem;
+            color:#888;
+            text-align:center;
+            margin-top:6px;
+        }
+        .bakiye-info span { color:#ff6b00; font-weight:700; }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <a class="logo" href="index.xhtml">BAH<span>SET</span></a>
+    <div class="user-info">
+        👤 <span>#{kullaniciBean.aktifKullanici.ad} #{kullaniciBean.aktifKullanici.soyad}</span>
+        &#160;|&#160;
+        💰 Bakiye: <span>#{kullaniciBean.aktifKullanici.bakiye} ₺</span>
+    </div>
+</div>
+
+<div class="main">
+
+    <div class="mac-panel">
+        <div class="panel-title">⚽ MAÇ SEÇİN — Tahmin Ekleyin</div>
+
+        <ui:repeat value="#{macBean.aktifMaclar}" var="m">
+            <div class="mac-card">
+                <div class="mac-top">
+                    <span class="mac-lig">⚽ Aktif Maç</span>
+                    <span class="mac-saat">#{m.tarih.hour}:#{m.tarih.minute lt 10 ? '0' : ''}#{m.tarih.minute}</span>
+                </div>
+                <div class="mac-teams">
+                    <span class="mac-team">#{m.evSahibi}</span>
+                    <span class="mac-vs">vs</span>
+                    <span class="mac-team right">#{m.deplasman}</span>
+                </div>
+                <div class="mac-oranlar">
+                    <h:form styleClass="oran-form">
+                        <h:commandButton styleClass="#{kuponBean.seciliMi(m.id, 'EV') ? 'oran-btn secili' : 'oran-btn'}"
+                                         action="#{kuponBean.tahminEkle(m.id, 'EV')}">
+                            <span class="oran-label">MS1</span>
+                            <span class="oran-val">#{m.evOran}</span>
+                        </h:commandButton>
+                    </h:form>
+                    <h:form styleClass="oran-form">
+                        <h:commandButton styleClass="#{kuponBean.seciliMi(m.id, 'BERABERE') ? 'oran-btn secili' : 'oran-btn'}"
+                                         action="#{kuponBean.tahminEkle(m.id, 'BERABERE')}">
+                            <span class="oran-label">X</span>
+                            <span class="oran-val">#{m.beraberOran}</span>
+                        </h:commandButton>
+                    </h:form>
+                    <h:form styleClass="oran-form">
+                        <h:commandButton styleClass="#{kuponBean.seciliMi(m.id, 'DEPLASMAN') ? 'oran-btn secili' : 'oran-btn'}"
+                                         action="#{kuponBean.tahminEkle(m.id, 'DEPLASMAN')}">
+                            <span class="oran-label">MS2</span>
+                            <span class="oran-val">#{m.deplasmanOran}</span>
+                        </h:commandButton>
+                    </h:form>
+                </div>
+            </div>
+        </ui:repeat>
+
+        <h:panelGroup rendered="#{empty macBean.aktifMaclar}">
+            <div class="mac-card" style="text-align:center;padding:30px;color:#555;">
+                <div style="font-size:1.5rem;margin-bottom:8px;">⚽</div>
+                <div>Henüz aktif maç bulunmuyor.</div>
+            </div>
+        </h:panelGroup>
+    </div>
+
+    <h:panelGroup id="kuponPanel" layout="block" styleClass="kupon-panel">
+        <div class="kupon-title">
+            🎫 Kuponum
+            <span class="kupon-badge">#{kuponBean.secilenTahminler.size()}</span>
+        </div>
+
+        <h:form>
+            <h:outputText value="#{kuponBean.basariMesaji}"
+                          rendered="#{not empty kuponBean.basariMesaji}"
+                          styleClass="msg-basari"/>
+            <h:outputText value="#{kuponBean.hataMesaji}"
+                          rendered="#{not empty kuponBean.hataMesaji}"
+                          styleClass="msg-hata"/>
+            <h:outputLink value="bakiyeyukle.xhtml"
+                          rendered="#{not empty kuponBean.hataMesaji}"
+                          style="color:#ff6b00;font-size:0.78rem;display:block;text-align:center;margin-top:6px;">
+                💳 Bakiye Yükle →
+            </h:outputLink>
+
+            <h:panelGroup rendered="#{empty kuponBean.secilenTahminler}">
+                <div class="kupon-bos">🎯 Sol taraftan maç seçin</div>
+            </h:panelGroup>
+
+            <h:panelGroup rendered="#{not empty kuponBean.secilenTahminler}">
+                <ui:repeat value="#{kuponBean.secilenTahminler}" var="k">
+                    <div class="kupon-item">
+                        <div class="ki-mac">#{k.mac.evSahibi} - #{k.mac.deplasman}</div>
+                        <div class="ki-tahmin">
+                            #{k.tahmin eq 'EV' ? 'MS1 ('.concat(k.mac.evSahibi).concat(')') :
+                                    k.tahmin eq 'BERABERE' ? 'X (Beraberlik)' :
+                                            'MS2 ('.concat(k.mac.deplasman).concat(')')}
+                        </div>
+                        <div class="ki-oran">#{k.oran}</div>
+                    </div>
+                </ui:repeat>
+
+                <div class="kupon-ozet">
+                    <div class="ozet-row">Toplam Oran <span>#{kuponBean.toplamOran}</span></div>
+                    <div class="ozet-row">Yatırım <span>#{kuponBean.yatirimMiktari} ₺</span></div>
+                    <div class="ozet-row kazanc">Tahmini Kazanç <span>#{kuponBean.tahminiKazanc} ₺</span></div>
+                </div>
+
+                <h:inputText value="#{kuponBean.yatirimMiktari}"
+                             styleClass="miktar-input"
+                             placeholder="Yatırım miktarı (₺)"
+                             required="true"/>
+
+                <h:commandButton value="KUPONU ONAYLA ✓"
+                                 styleClass="btn-onayla"
+                                 action="#{kuponBean.kuponOlustur}"/>
+
+                <div class="bakiye-info">
+                    Mevcut bakiyeniz: <span>#{kullaniciBean.aktifKullanici.bakiye} ₺</span>
+                </div>
+            </h:panelGroup>
+        </h:form>
+
+        <a href="index.xhtml" class="btn-don">← Ana Sayfaya Dön</a>
+    </h:panelGroup>
+</div>
+
+</body>
+</html>

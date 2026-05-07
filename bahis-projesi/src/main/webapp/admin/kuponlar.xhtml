@@ -1,0 +1,54 @@
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="template.xhtml">
+
+    <ui:define name="title">BahSet Admin - Kuponlar</ui:define>
+
+    <ui:define name="extraStyles">
+        .tbl { width:100%; border-collapse:collapse; font-size:0.78rem; }
+        .tbl th { color:#ff6b00; border-bottom:1px solid rgba(255,107,0,0.3); padding:8px 10px; text-align:left; background:rgba(255,107,0,0.05); }
+        .tbl td { padding:10px; border-bottom:1px solid rgba(255,107,0,0.08); color:#ccc; }
+        .tbl tr:hover td { background:rgba(255,107,0,0.04); }
+        .badge-kazandi { background:rgba(45,206,92,0.15); color:#2dce5c; border-radius:4px; padding:2px 8px; font-size:0.65rem; font-weight:700; }
+        .badge-kaybetti { background:rgba(255,0,0,0.15); color:#f55; border-radius:4px; padding:2px 8px; font-size:0.65rem; font-weight:700; }
+        .badge-bekliyor { background:rgba(240,192,64,0.15); color:#f0c040; border-radius:4px; padding:2px 8px; font-size:0.65rem; font-weight:700; }
+    </ui:define>
+
+    <ui:define name="mainContent">
+        <div class="page-title">🎫 Tüm Kuponlar</div>
+        <div class="card">
+            <table class="tbl">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>KULLANICI</th>
+                    <th>TARİH</th>
+                    <th>YATIRIM</th>
+                    <th>KAZANÇ</th>
+                    <th>DURUM</th>
+                </tr>
+                </thead>
+                <tbody>
+                <ui:repeat value="#{adminBean.tumKuponlar}" var="k">
+                    <tr>
+                        <td style="color:#666;">#{k.id}</td>
+                        <td style="font-weight:600;color:#eee;">#{k.kullanici.ad} #{k.kullanici.soyad}</td>
+                        <td style="color:#aaa;font-size:0.72rem;">#{k.tarih}</td>
+                        <td style="color:#f0c040;font-weight:600;">#{k.yatirimMiktari} ₺</td>
+                        <td style="color:#2dce5c;font-weight:600;">#{k.kazanc} ₺</td>
+                        <td>
+                                <span class="#{k.durum == 'KAZANDI' ? 'badge-kazandi' : k.durum == 'KAYBETTI' ? 'badge-kaybetti' : 'badge-bekliyor'}">
+                                    #{k.durum}
+                                </span>
+                        </td>
+                    </tr>
+                </ui:repeat>
+                </tbody>
+            </table>
+        </div>
+    </ui:define>
+
+</ui:composition>

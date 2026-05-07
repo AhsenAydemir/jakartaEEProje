@@ -1,0 +1,58 @@
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="template.xhtml">
+
+    <ui:define name="title">BahSet Admin - Kullanıcılar</ui:define>
+
+    <ui:define name="extraStyles">
+        .tbl { width:100%; border-collapse:collapse; font-size:0.78rem; }
+        .tbl th { color:#ff6b00; border-bottom:1px solid rgba(255,107,0,0.3); padding:8px 10px; text-align:left; background:rgba(255,107,0,0.05); }
+        .tbl td { padding:10px; border-bottom:1px solid rgba(255,107,0,0.08); color:#ccc; }
+        .tbl tr:hover td { background:rgba(255,107,0,0.04); }
+        .badge-user { background:rgba(45,206,92,0.15); color:#2dce5c; border-radius:4px; padding:2px 8px; font-size:0.65rem; font-weight:700; }
+        .badge-admin { background:rgba(255,107,0,0.15); color:#ff6b00; border-radius:4px; padding:2px 8px; font-size:0.65rem; font-weight:700; }
+    </ui:define>
+
+    <ui:define name="mainContent">
+        <div class="page-title">👥 Kullanıcı Listesi</div>
+        <div class="card">
+            <table class="tbl">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>AD SOYAD</th>
+                    <th>EMAIL</th>
+                    <th>BAKİYE</th>
+                    <th>ROL</th>
+                    <th>İŞLEMLER</th>
+                </tr>
+                </thead>
+                <tbody>
+                <ui:repeat value="#{adminBean.tumKullanicilar}" var="k" varStatus="vs">
+                    <tr>
+                        <td style="color:#666;">#{vs.index + 1}</td>
+                        <td style="font-weight:600;color:#eee;">#{k.ad} #{k.soyad}</td>
+                        <td style="color:#aaa;">#{k.email}</td>
+                        <td style="color:#f0c040;font-weight:600;">#{k.bakiye} ₺</td>
+                        <td>
+                            <span class="#{k.rol == 'ADMIN' ? 'badge-admin' : 'badge-user'}">#{k.rol}</span>
+                        </td>
+                        <td>
+                            <h:form style="display:inline;">
+                                <h:commandButton value="🗑️ Sil"
+                                                 styleClass="btn-sil"
+                                                 action="#{adminBean.kullaniciSil(k.id)}"
+                                                 onclick="return confirm('#{k.ad} #{k.soyad} silinecek. Emin misiniz?')"/>
+                            </h:form>
+                        </td>
+                    </tr>
+                </ui:repeat>
+                </tbody>
+            </table>
+        </div>
+    </ui:define>
+
+</ui:composition>

@@ -1,0 +1,59 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+body { background:#0a0500; min-height:100vh; color:#eee; }
+.topbar { background:rgba(15,8,0,0.98); padding:10px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #ff6b00; }
+.logo { color:#ff6b00; font-size:1.2rem; font-weight:900; letter-spacing:2px; text-decoration:none; }
+.logo span { color:#fff; }
+.admin-badge { background:#ff6b00; color:#fff; font-size:0.7rem; padding:2px 10px; border-radius:10px; font-weight:700; margin-left:10px; }
+.layout { display:grid; grid-template-columns:200px 1fr; min-height:calc(100vh - 50px); }
+.sidebar { background:rgba(20,10,0,0.95); border-right:1px solid rgba(255,107,0,0.2); padding:16px 0; }
+.sidebar-title { color:#666; font-size:0.65rem; letter-spacing:1px; padding:0 16px; margin-bottom:8px; }
+.sidebar a { display:block; padding:10px 16px; color:#aaa; text-decoration:none; font-size:0.8rem; border-left:3px solid transparent; transition:all 0.15s; }
+.sidebar a:hover, .sidebar a.active { color:#ff6b00; border-left-color:#ff6b00; background:rgba(255,107,0,0.08); }
+.main { padding:20px; }
+.page-title { color:#ff6b00; font-size:1rem; font-weight:700; margin-bottom:16px; border-left:3px solid #ff6b00; padding-left:10px; }
+.card { background:rgba(255,107,0,0.05); border:1px solid rgba(255,107,0,0.2); border-radius:10px; padding:20px; margin-bottom:20px; }
+.card-title { color:#ff6b00; font-size:0.82rem; font-weight:700; margin-bottom:14px; border-left:3px solid #ff6b00; padding-left:8px; }
+.btn-sonuc { background:rgba(255,107,0,0.15); border:1px solid rgba(255,107,0,0.3); color:#ff6b00; border-radius:4px; padding:3px 10px; font-size:0.7rem; cursor:pointer; }
+.btn-sil { background:rgba(255,0,0,0.15); border:1px solid rgba(255,0,0,0.3); color:#f55; border-radius:4px; padding:3px 10px; font-size:0.7rem; cursor:pointer; }
+.badge-aktif { background:rgba(45,206,92,0.15); color:#2dce5c; border-radius:4px; padding:2px 8px; font-size:0.65rem; font-weight:700; }
+.badge-bitti { background:rgba(255,107,0,0.15); color:#ff6b00; border-radius:4px; padding:2px 8px; font-size:0.65rem; font-weight:700; }
+.badge-kazandi { background:rgba(45,206,92,0.15); color:#2dce5c; border-radius:4px; padding:2px 8px; font-size:0.65rem; font-weight:700; }
+.badge-kaybetti { background:rgba(255,0,0,0.15); color:#f55; border-radius:4px; padding:2px 8px; font-size:0.65rem; font-weight:700; }
+.badge-bekliyor { background:rgba(240,192,64,0.15); color:#f0c040; border-radius:4px; padding:2px 8px; font-size:0.65rem; font-weight:700; }
+.badge-user { background:rgba(45,206,92,0.15); color:#2dce5c; border-radius:4px; padding:2px 8px; font-size:0.65rem; font-weight:700; }
+.badge-admin { background:rgba(255,107,0,0.15); color:#ff6b00; border-radius:4px; padding:2px 8px; font-size:0.65rem; font-weight:700; }
+.tbl { width:100%; border-collapse:collapse; font-size:0.78rem; }
+.tbl th { color:#ff6b00; border-bottom:1px solid rgba(255,107,0,0.3); padding:8px 10px; text-align:left; background:rgba(255,107,0,0.05); }
+.tbl td { padding:10px; border-bottom:1px solid rgba(255,107,0,0.08); color:#ccc; }
+.tbl tr:hover td { background:rgba(255,107,0,0.04); }
+.mac-table { width:100%; border-collapse:collapse; font-size:0.78rem; }
+.mac-table th { color:#ff6b00; border-bottom:1px solid rgba(255,107,0,0.3); padding:8px 10px; text-align:left; background:rgba(255,107,0,0.05); }
+.mac-table td { padding:8px 10px; border-bottom:1px solid rgba(255,107,0,0.08); color:#ccc; }
+.mac-table tr:hover td { background:rgba(255,107,0,0.04); }
+.stat-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:20px; }
+.stat-card { background:rgba(255,107,0,0.06); border:1px solid rgba(255,107,0,0.2); border-radius:10px; padding:20px; text-align:center; transition:border-color 0.2s; }
+.stat-card:hover { border-color:#ff6b00; }
+.stat-num { font-size:2.5rem; font-weight:900; color:#ff6b00; line-height:1; }
+.stat-label { font-size:0.72rem; color:#888; margin-top:6px; letter-spacing:0.5px; }
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.list-row { display:flex; align-items:center; justify-content:space-between; padding:9px 0; border-bottom:1px solid rgba(255,107,0,0.08); font-size:0.82rem; }
+.list-row:last-child { border-bottom:none; }
+.form-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:12px; }
+.form-group { display:flex; flex-direction:column; gap:5px; }
+.form-label { color:#888; font-size:0.72rem; font-weight:600; }
+.form-input { background:rgba(255,107,0,0.06) !important; border:1px solid rgba(255,107,0,0.25) !important; border-radius:6px !important; color:#fff !important; padding:8px 10px !important; font-size:0.82rem !important; outline:none !important; width:100% !important; }
+.form-input:focus { border-color:#ff6b00 !important; }
+.btn-ekle { background:linear-gradient(135deg,#ff6b00,#c43a00); border:none; border-radius:6px; color:#fff; font-weight:700; font-size:0.82rem; padding:10px 24px; cursor:pointer; transition:opacity 0.2s; }
+.btn-ekle:hover { opacity:0.85; }
+.msg-basari { background:rgba(45,206,92,0.1); border:1px solid rgba(45,206,92,0.3); color:#2dce5c; border-radius:6px; padding:8px 12px; font-size:0.78rem; margin-bottom:12px; }
+.msg-hata { background:rgba(255,0,0,0.1); border:1px solid rgba(255,0,0,0.3); color:#ff6b6b; border-radius:6px; padding:8px 12px; font-size:0.78rem; margin-bottom:12px; }
+.match-row { background:rgba(255,107,0,0.04); border:1px solid rgba(255,107,0,0.15); border-radius:8px; padding:14px 16px; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.match-teams { font-size:0.92rem; font-weight:700; color:#eee; margin-bottom:4px; }
+.match-time { font-size:0.7rem; color:#888; }
+.match-odds { display:flex; gap:10px; font-size:0.72rem; margin-top:4px; }
+.btn-ev { background:rgba(45,206,92,0.1); border:1px solid rgba(45,206,92,0.4); color:#2dce5c; border-radius:5px; padding:7px 16px; font-size:0.75rem; font-weight:700; cursor:pointer; }
+.btn-ev:hover { background:#2dce5c; color:#051a0a; }
+.btn-ber { background:rgba(240,192,64,0.1); border:1px solid rgba(240,192,64,0.4); color:#f0c040; border-radius:5px; padding:7px 16px; font-size:0.75rem; font-weight:700; cursor:pointer; }
+.btn-ber:hover { background:#f0c040; color:#051a0a; }
+.btn-dep { background:rgba(229,48,48,0.1); border:1px solid rgba(229,48,48,0.4); color:#e53030; border-radius:5px; padding:7px 16px; font-size:0.75rem; font-weight:700; cursor:pointer; }
+.btn-dep:hover { background:#e53030; color:#fff; }
